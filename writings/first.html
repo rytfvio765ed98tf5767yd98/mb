@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta charset="UTF-8">
   <title></title>
   <style>
@@ -14,17 +14,54 @@ html, body {
   font-family: monospace;
 }
 
+.lang-switch {
+  margin: 20px auto 0;
+  padding: 0 20px;
+  max-width: 800px;
+  text-align: right;
+  font-size: 13px;
+}
+
+.lang-switch button {
+  background: none;
+  border: none;
+  color: #555;
+  font-family: monospace;
+  font-size: inherit;
+  cursor: pointer;
+  padding: 0;
+}
+
+.lang-switch button:hover {
+  color: #888;
+}
+
+.lang-switch button.active {
+  color: #aaa;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.lang-switch span {
+  color: #333;
+  margin: 0 6px;
+}
+
 .text {
-  margin: 40px auto;
+  margin: 20px auto 40px;
   padding: 20px;
   max-width: 800px;
   line-height: 1.7;
 }
+
+.hidden {
+  display: none;
+}
+
 html, body {
   scrollbar-width: thin;
   scrollbar-color: #333 #000;
 }
-
 
 ::-webkit-scrollbar {
   width: 10px;
@@ -43,11 +80,14 @@ html, body {
 ::-webkit-scrollbar-thumb:hover {
   background-color: #555;
 }
-
   </style>
 </head>
 <body>
-  <div class="text">
+  <div class="lang-switch">
+    <button id="btn-en" class="active" onclick="setLang('en')">en</button><span>/</span><button id="btn-pl" onclick="setLang('pl')">pl</button>
+  </div>
+
+  <div id="text-en" class="text">
 “First”<br>
     <br>
     <br>
@@ -66,5 +106,36 @@ While the dying lock was slowly stealing away my precious quarter of an hour, th
  Finally, peace.<br>
  mb
   </div>
+
+  <div id="text-pl" class="text hidden">
+“Pierwszy”<br>
+    <br>
+    <br>
+Pierwszy dzień tego konkretnego miesiąca, przez większość dziejów aż do teraz odcina się od reszty swoją nachalną ekspozycją zgnilizny, z którą kontaktu da się zapewne uniknąć tylko i wyłącznie nie wychylając tego dnia wątłego łba ze swojej równie stęchłej, ciemnej nory. Patrząc przez pryzmat ogromu wszechświata na oś czasu ludzkości, wystarczający był dla nas - po uprzednim akcie iście mozolnego rozpędu - jego skromny ułamek, aby wykształcić mechanizm obronny przeciwko poddaniu się (jedynie wizualnemu) procesowi gnicia poprzedzonemu postawą apatyczną; upleciono wokół tego święto, choć patrząc na charakterystykę, forma w zestawieniu z gorliwością uczestników ma zdecydowanie więcej wspólnego z fetyszyzacją części kluczowych.<br>
+    <br>
+W dzień będący przedmiotem powyższego wywodu, rano, adorowany był przeze mnie papier o charakterze popularnonaukowym. To wydanie, z tego co pamiętam, obracało się wokół słynnego kartezjańskiego cytatu o myśleniu, które niezbyt dużo łączy z moim ojcem - to on przekazał mi omawiany egzemplarz, z okładką zmiętoloną w sposób wręcz oburzający zważywszy na fakt, że został on zakupiony przez niego dzień wcześniej. Ojciec uzasadnił ten podarek zauważeniem u mnie wzmożonego zainteresowania zagadnieniami filozoficznymi - to z kolei wywnioskował na podstawie obecności piątki w karcie moich ocen z języka polskiego. Tym razem pamięć go nie zawiodła. Wiedział, że jest to wynik z ostatniego eseju na temat [...]. Tutaj jednak sprawczość jego umysłu napotyka ścianę, bo nie zapamiętał już, że od jakiegoś czasu moja szkoła zaczęła stosować oceny procentowe. Może i nie myśli, ale jest. W tych czasach, tj. w tym wieku jest to przecież coraz mniej spotykane.<br>
+    <br>
+Moją lekturę przerwał oczywiście jej uprzedni prowokator, gdy oznajmił (chociaż więcej miało to wspólnego z rozkazem), że trzeba odwiedzić mamę. Pismo, rzucone niechętnie, wylądowało z jednorazowo objawiającą się mistrzowską precyzją w otwartym pudełku z pamiątkami wysuniętym spod łóżka, co równie dobrze mogło się nie stać, bo jedynym świadkiem byłoby zjawisko samo w sobie, gdyby posiadało rozum. Zebranie się do wyjścia było nad wyraz ciężkie z uwagi na beznadziejną szarówkę panującą na zewnątrz, ale matkę ma się tylko jedną, więc to wszystko nie mogło zabrać za dużo czasu. Mogłoby wręcz w ogóle go nie odbierać.<br>
+    <br>
+Najrozsądniej było udać się na to osiedle późnym popołudniem, aby uniknąć tłoku. O tej porze Słońce dawno jest już zaszyte za linią horyzontu, zupełnie jak gdyby samo uciekało od całego wariactwa - na szczęście lata temu Edison oprócz marnych filmów pozostawił ludzkości w spadku patent na żarówki, które teraz oświetlały najmniejsze skrawki tych wszystkich przybytków wraz z pustymi alejkami wijącymi się pomiędzy. Ta część miasta w skali całego roku nie dogania reszty metropolii w ilości przechodniów na dobę – jednak z jakiegoś powodu każda nieruchomość, która tu wyrosła, cechowała się niezwykłą wzniosłością. Im nowszy był każdy kolejny budynek, tym bardziej odcięta od naturalnego oświetlenia była ulica. Kolumbryny rosły jedna po drugiej, a ilość światła w pewnym momencie nie pozwalała ludzkiemu oku dostrzec niespójności pomiędzy starszymi budowlami oraz ich dobudówkami, których zadaniem było dogonić świeższe wymysły architektoniczne w kategorii wysokości. Moja matka zajmowała lokum będące już wtedy raczej częścią środkowego peletonu tego wyścigu. Co prawda, przez krótką chwilę znajdował się w czołówce, dopóki fakt zaciągnięcia pożyczki na wysokiej klasy materiały budowlane nie zaczynał przerastać mojego ojca; gdy nieziemski swąd nie pozwalał już na to, byśmy mieszkali wszyscy pod jednym dachem, nie było – przynajmniej z jego perspektywy – ucieczki przed koniecznością sprawienia rodzicielce osobnej stancji. Powtarzał na okrągło, że “dzięki temu będzie jej dobrze”, po czym jego samego zaklajstrowali w pomieszczeniu obok. Takie miał życzenie. Nie trzeba myśleć, aby korzystać z przywilejów na tym świecie. Niebycie natomiast jest już wręcz do tego warunkiem.<br>
+    <br>
+W trakcie gdy dogorywający zamek odbierał mi powoli cenny kwadrans, Słońce już zaczęło zapadać się pod ziemię.<br>
+    <br>
+Na moim hebanowym stoliku, pośród leżących w kontrolowanym nieładzie papierów ledwo widać skrawek Kartezjusza; padający na zmasakrowaną okładkę promień słońca wypłukał pierwotne bogactwo barw otaczających wytłuszczone "Ego cogito, ergo sum". Przez groteskowe zagięcia tylko pierwsze słowo zachowało oryginalne kolory. Nie chciało mi się odgrzebywać reliktu, gdyż był to czas najwyższy by położyć się na kanapie w towarzystwie kompletnej niewiedzy o bycie pasożytniczym aktywnie przerabiającym na breję zawartość mojej kory przedczołowej. Za osiem dni minie miesiąc od moich czterdziestych urodzin.<br>
+    <br>
+Nareszcie, spokój.<br>
+<br>
+mb
+  </div>
+
+  <script>
+    function setLang(lang) {
+      document.documentElement.lang = lang;
+      document.getElementById('text-en').classList.toggle('hidden', lang !== 'en');
+      document.getElementById('text-pl').classList.toggle('hidden', lang !== 'pl');
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+      document.getElementById('btn-pl').classList.toggle('active', lang === 'pl');
+    }
+  </script>
 </body>
 </html>
