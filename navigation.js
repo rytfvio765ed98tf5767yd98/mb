@@ -367,10 +367,10 @@ class NavigationMenu extends HTMLElement {
             background: #0d0d0d;
           }
 
-          /* DOPASOWANIE DOLNEGO PASKA DO MAŁYCH EKRANÓW */
+
           footer.bottom-strip {
-            height: calc(38px + env(safe-area-inset-bottom, 0px)) !important;
-            min-height: 38px !important;
+            height: calc(25px + env(safe-area-inset-bottom, 0px)) !important;
+            min-height: 25px !important;
           }
 
           footer.bottom-strip .bottom-copyright {
