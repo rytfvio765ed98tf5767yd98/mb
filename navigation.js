@@ -43,7 +43,6 @@ class NavigationMenu extends HTMLElement {
         .logo-island a { display: block; height: 111%; }
         .logo-island img { height: 100%; filter: grayscale(1) brightness(2); }
 
-
         .tile {
           flex: 1; display: flex; justify-content: center; align-items: center; 
           background-color: #000;
@@ -68,7 +67,6 @@ class NavigationMenu extends HTMLElement {
           transform: translateY(0); 
         }
 
-
         .tile .tile-label,
         .tile img.sitemap-icon {
           position: relative;
@@ -85,44 +83,49 @@ class NavigationMenu extends HTMLElement {
           filter: grayscale(1) brightness(2);
         }
 
+     
         footer.bottom-strip {
           position: fixed !important;
-          bottom: -1px !important;
+          bottom: 0 !important;
           left: 0 !important;
           right: 0 !important;
-          width: 100vw !important;
-          max-width: none !important;
-          height: 32px;
-          min-height: 32px;
-          background-color: rgb(0, 0, 0);
-          z-index: 9990;
-          display: flex !important;
-          align-items: stretch;
-          justify-content: space-between;
-          padding: 0 0 1px 0 !important;
+          width: 100% !important;
+          max-width: 100% !important;
+          height: calc(34px + env(safe-area-inset-bottom, 0px)) !important;
+          min-height: 34px !important;
+          padding: 0 0 env(safe-area-inset-bottom, 0px) 0 !important;
           margin: 0 !important;
-          box-sizing: border-box;
-          border-top: 1px solid rgba(255, 255, 255, 0.1);
-          color: rgba(255, 255, 255, 0.75);
+          background-color: #000000 !important;
+          z-index: 9997 !important;
+          display: flex !important;
+          flex-direction: row !important;
+          align-items: stretch !important;
+          justify-content: space-between !important;
+          box-sizing: border-box !important;
+          border-top: 1px solid rgba(255, 255, 255, 0.15) !important;
+          color: rgba(255, 255, 255, 0.75) !important;
           text-transform: lowercase;
-          transform: translateY(100%);
+          transform: translate3d(0, 100%, 0);
           transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
           will-change: transform;
         }
 
         footer.bottom-strip.is-visible {
-          transform: translateY(0);
+          transform: translate3d(0, 0, 0);
         }
 
         footer.bottom-strip .bottom-copyright {
-          flex: 1;
+          flex: 1 1 auto;
+          min-width: 0;
           display: flex;
           align-items: center;
           justify-content: flex-start;
-          padding-left: 14px;
+          padding: 0 10px 0 14px;
           font-size: 11px;
           letter-spacing: 1.5px;
           white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
         }
 
         footer.bottom-strip a.bottom-directory-link {
@@ -133,12 +136,12 @@ class NavigationMenu extends HTMLElement {
           align-items: center;
           justify-content: center;
           text-decoration: none;
-          color: white;
+          color: #fff !important;
           font-size: 11px;
           letter-spacing: 2px;
           text-transform: lowercase;
           padding: 0 18px;
-          border-left: 1px solid rgba(255, 255, 255, 0.1);
+          border-left: 1px solid rgba(255, 255, 255, 0.15);
           position: relative;
           overflow: hidden;
           transition: color 0.3s;
@@ -159,10 +162,6 @@ class NavigationMenu extends HTMLElement {
 
         footer.bottom-strip a.bottom-directory-link:hover::before {
           opacity: 1;
-        }
-
-        footer.bottom-strip a.bottom-directory-link:hover {
-          color: #fff;
         }
 
         .mobile-menu-checkbox, .mobile-top-bar, .mobile-nav-overlay { display: none; }
@@ -368,21 +367,22 @@ class NavigationMenu extends HTMLElement {
             background: #0d0d0d;
           }
 
+          /* DOPASOWANIE DOLNEGO PASKA DO MAŁYCH EKRANÓW */
           footer.bottom-strip {
-            height: 36px;
-            min-height: 36px;
+            height: calc(38px + env(safe-area-inset-bottom, 0px)) !important;
+            min-height: 38px !important;
           }
 
           footer.bottom-strip .bottom-copyright {
-            padding-left: 12px;
-            font-size: 10px;
-            letter-spacing: 1px;
+            padding: 0 8px 0 12px;
+            font-size: 9.5px;
+            letter-spacing: 0.6px;
           }
 
           footer.bottom-strip a.bottom-directory-link {
-            font-size: 11px;
-            letter-spacing: 1.5px;
-            padding: 0 16px;
+            font-size: 10px;
+            letter-spacing: 1px;
+            padding: 0 12px;
           }
 
           .mobile-guestbook, .mobile-bonus { display: none; }
@@ -498,12 +498,16 @@ class NavigationMenu extends HTMLElement {
 
     const bottomStrip = this.querySelector('.bottom-strip');
     if (bottomStrip && document.body) {
+
+      document.querySelectorAll('body > footer.bottom-strip').forEach(el => el.remove());
       document.body.appendChild(bottomStrip);
 
-      const scrollThreshold = 250;
-
       const handleScroll = () => {
-        if (window.scrollY > scrollThreshold) {
+        const isMobile = window.innerWidth <= 768;
+        const scrollThreshold = isMobile ? 60 : 250;
+        const isShortPage = document.documentElement.scrollHeight <= window.innerHeight + 80;
+
+        if (window.scrollY > scrollThreshold || (isMobile && isShortPage)) {
           bottomStrip.classList.add('is-visible');
         } else {
           bottomStrip.classList.remove('is-visible');
@@ -511,6 +515,7 @@ class NavigationMenu extends HTMLElement {
       };
 
       window.addEventListener('scroll', handleScroll, { passive: true });
+      window.addEventListener('resize', handleScroll, { passive: true });
       handleScroll();
     }
   }
