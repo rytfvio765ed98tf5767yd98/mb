@@ -11,21 +11,14 @@
 
   <script src="navigation.js" defer></script>
   <style>
-    
-    
-    
-        
-@import url('https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap');
 
-body {
-  font-family: 'Space Mono', monospace;
-  font-size: 0.85rem;
-  letter-spacing: 0.05em;
-  color: #a0a0a0;
-}
-    
-    
-    
+    body {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.85rem;
+      letter-spacing: 0.05em;
+      color: #a0a0a0;
+    }
     
     html { scrollbar-gutter: stable; overflow-y: scroll; }
     body {
@@ -50,12 +43,121 @@ body {
     @keyframes blinker { 50% { opacity: 0; } }
 
     .filter-links {
-      width: 90%; max-width: 1100px; margin: 32px auto 20px;
-      display: flex; justify-content: center; align-items: center; gap: 15px;
+      width: 90%;
+      max-width: 1100px;
+      margin: 32px auto 30px;
+      border-top: 1px solid #222;
+      border-left: 1px solid #222;
+      box-sizing: border-box;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: stretch;
+      background: #000;
     }
-    .filter-links a { color: #555; text-decoration: none; transition: 0.3s; font-weight: bold; text-transform: uppercase; font-size: 16px; cursor: pointer; }
-    .filter-links a:hover, .filter-links a.active-filter { color: #fff; }
-    .filter-links .dot { color: #222; font-weight: bold; }
+
+    .filter-links a {
+      color: #888;
+      text-decoration: none;
+      font-weight: 700;
+      text-transform: lowercase;
+      font-size: 13px;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      padding: 0 16px;
+      height: 42px;
+      flex: 1 1 auto;
+      display: inline-flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      position: relative;
+      overflow: hidden;
+      border-right: 1px solid #222;
+      border-bottom: 1px solid #222;
+      user-select: none;
+      box-sizing: border-box;
+    }
+
+    .filter-links a[data-filter="all"] {
+      flex: 0 0 auto;
+    }
+
+    .filter-links a::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: #fff;
+      transform: translateY(102%);
+      transition: transform 0.16s steps(3);
+      z-index: 1;
+    }
+
+    .filter-links a:hover::before,
+    .filter-links a.active-filter::before {
+      transform: translateY(0);
+    }
+
+    .filter-links .label,
+    .filter-links .count {
+      position: relative;
+      z-index: 2;
+      color: #fff;
+      mix-blend-mode: difference;
+      white-space: nowrap;
+    }
+
+    .filter-links .label {
+      display: inline-block;
+    }
+
+    .filter-links .count {
+      font-size: 10px;
+      font-weight: 400;
+      opacity: 0.7;
+    }
+
+    .filter-links a.empty-cat {
+      opacity: 0.3;
+      pointer-events: none;
+    }
+
+    .filter-links a.rss-cell {
+      flex: 0 0 54px;
+      width: 54px;
+      padding: 0;
+      justify-content: center;
+    }
+
+    .filter-links .rss-icon {
+      position: relative;
+      z-index: 2;
+      stroke: #fff;
+      mix-blend-mode: difference;
+      display: block;
+    }
+
+    .filter-links .rip-sep {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      flex: 0 0 42px;
+      padding: 0;
+      border-right: 1px solid #222;
+      border-bottom: 1px solid #222;
+      user-select: none;
+      overflow: hidden;
+      box-sizing: border-box;
+    }
+
+    .filter-links .rip-sep img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      filter: grayscale(1) contrast(1.2);
+    }
 
     #works-grid {
       display: grid; 
@@ -63,7 +165,7 @@ body {
       gap: 50px 25px; 
       width: 90%; 
       max-width: 1100px; 
-      margin: 40px auto 150px;
+      margin: 40px auto 130px;
     }
 
     .work-link { 
@@ -73,11 +175,11 @@ body {
     }
 
     .raw-appear {
-        animation: rawStep 0.1s steps(2);
+      animation: rawStep 0.1s steps(2);
     }
     @keyframes rawStep {
-        from { opacity: 0; }
-        to { opacity: 1; }
+      from { opacity: 0; }
+      to { opacity: 1; }
     }
 
     .media-container { 
@@ -87,7 +189,6 @@ body {
     }
     .work-link:hover .media-container { border-color: #fff; }
     .work-media { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1); transition: 0.6s ease; }
-    
 
     .ascii-overlay {
       position: absolute; top: 0; left: 0; width: 100%; height: 100%;
@@ -105,14 +206,199 @@ body {
     .work-link:hover h3 { color: #fff; }
     .pinned-label { color: #fff; font-size: 10px; margin-left: 5px; opacity: 0.6; }
 
-    footer { width: 90%; max-width: 1100px; text-align: center; font-size: 12px; color: #444; margin: 400px auto 12px; font-family: monospace; }
+    .writings-section {
+      width: 100%;
+      margin-top: 40px;
+    }
+
+    .writings-bar {
+      width: 90%;
+      max-width: 1100px;
+      margin: 0 auto 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .writings-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      text-transform: lowercase;
+      color: #eee;
+      letter-spacing: 0.04em;
+    }
+
+    .writings-filters {
+      width: 100%;
+      border-top: 1px solid #222;
+      border-left: 1px solid #222;
+      box-sizing: border-box;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: stretch;
+      background: #000;
+    }
+
+    .writings-filters a {
+      color: #888;
+      text-decoration: none;
+      font-weight: 700;
+      text-transform: lowercase;
+      font-size: 13px;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      padding: 0 16px;
+      height: 42px;
+      flex: 1 1 auto;
+      display: inline-flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      position: relative;
+      overflow: hidden;
+      border-right: 1px solid #222;
+      border-bottom: 1px solid #222;
+      user-select: none;
+      box-sizing: border-box;
+    }
+
+    .writings-filters a[data-filter="all"] {
+      flex: 0 0 auto;
+    }
+
+    .writings-filters a::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: #fff;
+      transform: translateY(102%);
+      transition: transform 0.16s steps(3);
+      z-index: 1;
+    }
+
+    .writings-filters a:hover::before,
+    .writings-filters a.active-filter::before {
+      transform: translateY(0);
+    }
+
+    .writings-filters .label,
+    .writings-filters .w-count {
+      position: relative;
+      z-index: 2;
+      color: #fff;
+      mix-blend-mode: difference;
+      white-space: nowrap;
+    }
+
+    .writings-filters .label {
+      display: inline-block;
+    }
+
+    .writings-filters .w-count {
+      font-size: 10px;
+      font-weight: 400;
+      opacity: 0.7;
+    }
+
+    .writings-filters a.empty-cat {
+      opacity: 0.3;
+      pointer-events: none;
+    }
+
+    #articles {
+      width: 90%;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .article-link {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      margin-bottom: 14px;
+    }
+
+    .article-item { 
+      padding: 20px; 
+      background-color: #050505;
+      border-left: 1px solid #222; 
+      transition: background-color 0.3s ease, border-color 0.3s ease; 
+    }
+
+    .article-link:hover .article-item { 
+      background-color: #0a0a0a; 
+      border-left: 1px solid #fff; 
+    }
+
+    .article-item h3 {
+      margin: 0;
+      font-size: 19px;
+      color: #eee;
+      transition: 0.3s;
+      font-weight: normal;
+    }
+
+    .article-link:hover h3 {
+      color: #fff;
+    }
+
+    .article-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 6px 0;
+      font-size: 12px;
+      color: #555;
+      text-transform: uppercase;
+    }
+
+    .tag {
+      color: #555;
+      border: 1px solid #222;
+      padding: 0px 6px;
+      font-size: 11px;
+    }
+
+    .article-description {
+      margin-top: 8px;
+      font-size: 14px;
+      color: #888;
+      line-height: 1.5;
+    }
+
+    footer { width: 90%; max-width: 1100px; text-align: center; font-size: 12px; color: #444; margin: 200px auto 12px; font-family: monospace; }
 
     @media (max-width: 900px) { 
       #works-grid { grid-template-columns: repeat(2, 1fr); gap: 30px 15px; } 
     }
     @media (max-width: 600px) { 
-      .filter-links { flex-wrap: wrap; gap: 8px; font-size: 11px; } 
-      #works-grid { grid-template-columns: repeat(2, 1fr); gap: 20px 10px; width: 95%; } 
+      .filter-links,
+      .writings-filters {
+        width: 95%;
+        margin: 20px auto 25px;
+      }
+      .filter-links a,
+      .writings-filters a {
+        font-size: 11px;
+        height: 38px;
+        padding: 0 12px;
+      }
+      .filter-links a.rss-cell {
+        width: 44px;
+        flex: 0 0 44px;
+      }
+      .filter-links .rip-sep {
+        width: 38px;
+        height: 38px;
+        flex: 0 0 38px;
+      }
+      #works-grid { grid-template-columns: repeat(2, 1fr); gap: 20px 10px; width: 95%; margin-bottom: 90px; } 
+      .writings-bar { width: 95%; gap: 12px; }
+      #articles { width: 95%; }
+      .article-item { padding: 16px; }
+      .article-item h3 { font-size: 17px; }
+      .article-description { font-size: 13px; }
     }
 
     html, body {
@@ -122,40 +408,10 @@ body {
     ::-webkit-scrollbar { width: 10px; }
     ::-webkit-scrollbar-track { background: #000; }
     ::-webkit-scrollbar-thumb { background-color: #333; border-radius: 5px; border: 2px solid #000; }
-
-    .rss-sticky-bottom {
-      position: fixed; bottom: 25px; right: 25px; z-index: 2000;
-      background: rgba(0, 0, 0, 0.7); backdrop-filter: blur(5px);
-      border: 1px solid rgba(255, 255, 255, 0.1); width: 45px; height: 45px;
-      display: flex; align-items: center; justify-content: center;
-      text-decoration: none; transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .rss-sticky-bottom:hover { background: #fff; border-color: #fff; }
-    .rss-sticky-bottom svg { stroke: #fff; transition: stroke 0.3s ease; }
-    .rss-sticky-bottom:hover svg { stroke: #000; }
-    #preloader:not(.hidden) ~ .rss-sticky-bottom { display: none; }
-
-    @media (max-width: 600px) {
-      .rss-sticky-bottom { bottom: 15px; right: 15px; width: 38px; height: 38px; }
-    }
-      
-          @media (max-width: 768px) {
-      .filter-links { flex-wrap: wrap; justify-content: center; gap: 10px; font-size: 15px; width: 95%; }
-      .filter-links .dot { display: none; }
-      .filter-links a { padding: 5px 10px; background: rgba(255, 255, 255, 0.05); border-radius: 4px; }
-    }
   </style>
 </head>
 <body>
-  
-<a href="rss.xml" class="rss-sticky-bottom" title="RSS Feed">
-  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M4 11a9 9 0 0 1 9 9"></path>
-    <path d="M4 4a16 16 0 0 1 16 16"></path>
-    <circle cx="5" cy="19" r="1"></circle>
-  </svg>
-</a>
-  
+
 <div id="preloader">
   <div style="display: flex; flex-direction: column; align-items: center;">
     <img src="images/logo/logo-intro-mb.jpg" alt="Logo" style="width: 120px;">
@@ -166,28 +422,38 @@ body {
   </div>
 </div>
 
-<div class="filter-links">
-  <a href="#" class="active-filter" onclick="filterWorks('all', this); return false;">all</a>
-  <span class="dot">||</span>
-  <a href="#" onclick="filterWorks('conceptual-photography', this); return false;">conceptual photography</a>
-  <span class="dot">•</span>
-  <a href="#" onclick="filterWorks('graphic-art', this); return false;">graphic art</a>
-  <span class="dot">•</span>
-  <a href="#" onclick="filterWorks('concert-photography', this); return false;">concerts</a>
-  <span class="dot">•</span>
-  <a href="#" onclick="filterWorks('film', this); return false;">film</a>
+<div class="filter-links" id="filter-bar">
+  <a href="#all" class="active-filter" data-filter="all" data-label="all">
+    <span class="label">all</span><span class="count"></span>
+  </a>
+  <span class="rip-sep"><img src="favicon.png" alt=""></span>
+  <a href="#conceptual-photography" data-filter="conceptual-photography" data-label="conceptual photography">
+    <span class="label">conceptual photography</span><span class="count"></span>
+  </a>
+  <a href="#graphic-art" data-filter="graphic-art" data-label="graphic art">
+    <span class="label">graphic art</span><span class="count"></span>
+  </a>
+  <a href="#concert-photography" data-filter="concert-photography" data-label="concerts">
+    <span class="label">concerts</span><span class="count"></span>
+  </a>
+  <a href="#film" data-filter="film" data-label="film">
+    <span class="label">film</span><span class="count"></span>
+  </a>
+  <a href="rss.xml" class="rss-cell" title="RSS Feed" aria-label="RSS Feed">
+    <svg class="rss-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 11a9 9 0 0 1 9 9"></path>
+      <path d="M4 4a16 16 0 0 1 16 16"></path>
+      <circle cx="5" cy="19" r="1"></circle>
+    </svg>
+  </a>
 </div>
 
 <div id="works-grid">
-  
-  
-  
-  
-    <a href="works/posters2.html" class="work-link" data-category="graphic-art" data-date="23.07.2026">
+  <a href="works/posters2.html" class="work-link" data-category="graphic-art" data-date="26.10.2026">
     <div class="work-card">
       <div class="media-container">
-          <img src="images/website/posters2.webp" class="work-media">
-          <div class="ascii-overlay"></div>
+        <img src="images/website/posters2.webp" class="work-media">
+        <div class="ascii-overlay"></div>
       </div>
       <div class="work-info">
         <div class="meta">26.10.2026 | GRAPHIC ART</div>
@@ -196,12 +462,11 @@ body {
     </div>
   </a>    
     
-    
   <a href="works/posters1.html" class="work-link" data-category="graphic-art" data-date="23.07.2026">
     <div class="work-card">
       <div class="media-container">
-          <img src="images/website/posters1.webp" class="work-media">
-          <div class="ascii-overlay"></div>
+        <img src="images/website/posters1.webp" class="work-media">
+        <div class="ascii-overlay"></div>
       </div>
       <div class="work-info">
         <div class="meta">23.07.2026 | GRAPHIC ART</div>
@@ -209,15 +474,12 @@ body {
       </div>
     </div>
   </a>    
-    
-    
 
-  
   <a href="works/2025.html" class="work-link" data-category="concert-photography" data-date="30.01.2026">
     <div class="work-card">
       <div class="media-container">
-          <img src="images/concerts/2025/20.webp" class="work-media">
-          <div class="ascii-overlay"></div>
+        <img src="images/concerts/2025/20.webp" class="work-media">
+        <div class="ascii-overlay"></div>
       </div>
       <div class="work-info">
         <div class="meta">30.01.2026 | CONCERTS</div>
@@ -225,14 +487,12 @@ body {
       </div>
     </div>
   </a>
-  
-    
     
   <a href="works/survivalmachines.html" class="work-link" data-category="conceptual-photography" data-date="29.11.2024">
     <div class="work-card">
       <div class="media-container">
-          <img src="images/projects/survivalmachines/sm1.webp" class="work-media">
-          <div class="ascii-overlay"></div>
+        <img src="images/projects/survivalmachines/sm1.webp" class="work-media">
+        <div class="ascii-overlay"></div>
       </div>
       <div class="work-info">
         <div class="meta">29.11.2024 | CONCEPTUAL PHOTOGRAPHY</div>
@@ -241,13 +501,11 @@ body {
     </div>
   </a>    
     
-    
-    
   <a href="works/backtodayone.html" class="work-link" data-category="conceptual-photography" data-date="27.06.2024">
     <div class="work-card">
       <div class="media-container">
-          <img src="images/projects/backtodayone/2.webp" class="work-media">
-          <div class="ascii-overlay"></div>
+        <img src="images/projects/backtodayone/2.webp" class="work-media">
+        <div class="ascii-overlay"></div>
       </div>
       <div class="work-info">
         <div class="meta">27.06.2024 | CONCEPTUAL PHOTOGRAPHY</div>
@@ -257,96 +515,225 @@ body {
   </a>
 </div>
 
+<section class="writings-section" id="writings">
+  <div class="writings-bar">
+    <h2 class="writings-title">writings</h2>
+    <nav class="writings-filters" id="writings-filter-bar">
+      <a href="#writings-all" class="active-filter" data-filter="all" data-label="all">
+        <span class="label">all</span><span class="w-count"></span>
+      </a>
+      <a href="#writings-posts" data-filter="posts" data-label="posts">
+        <span class="label">posts</span><span class="w-count"></span>
+      </a>
+      <a href="#writings-prose" data-filter="prose" data-label="prose">
+        <span class="label">prose</span><span class="w-count"></span>
+      </a>
+      <a href="#writings-poem" data-filter="poem" data-label="poems">
+        <span class="label">poems</span><span class="w-count"></span>
+      </a>
+      <a href="#writings-journal" data-filter="journal" data-label="journal">
+        <span class="label">journal</span><span class="w-count"></span>
+      </a>
+    </nav>
+  </div>
+
+  <div id="articles">
+    <a href="writings/20steps.html" class="article-link">
+      <div class="article-item" data-category="journal" style="background-image: linear-gradient(to right, rgba(0,0,0,1) 50%, rgba(0,0,0,0.2) 95%, rgba(0,0,0,0) 100%);">
+        <h3>20 steps</h3>
+        <div class="article-meta-row"><span>09.09.2025</span><span class="tag">journal</span></div>
+        <div class="article-description">now it's something</div>
+      </div>
+    </a>
+    
+    <a href="writings/needtime.html" class="article-link">
+      <div class="article-item" data-category="poem">
+        <h3>Need Time In No Time</h3>
+        <div class="article-meta-row"><span>05.09.2025</span><span class="tag">poem</span></div>
+        <div class="article-description">i can feel it leaking through</div>
+      </div>
+    </a>
+    
+    <a href="writings/first.html" class="article-link">
+      <div class="article-item" data-category="prose">
+        <h3>First</h3>
+        <div class="article-meta-row"><span>29.08.2025</span><span class="tag">prose</span></div>
+        <div class="article-description">The first day of this particular month, for most of history up until now, stands out from...</div>
+      </div>
+    </a>
+
+    <a href="writings/gardenoverlook.html" class="article-link">
+      <div class="article-item" data-category="journal">
+        <h3>garden overlook</h3>
+        <div class="article-meta-row"><span>24.08.2025</span><span class="tag">journal</span></div>
+        <div class="article-description">so long!</div>
+      </div>
+    </a>
+
+    <a href="writings/themoon.html" class="article-link">
+      <div class="article-item" data-category="poem">
+        <h3>the moon has now eclipsed the sun</h3>
+        <div class="article-meta-row"><span>24.08.2025</span><span class="tag">poem</span></div>
+        <div class="article-description">a light beam poked me and burned this hole</div>
+      </div>
+    </a>
+
+    <a href="writings/lockedroom.html" class="article-link">
+      <div class="article-item" data-category="poem">
+        <h3>Locked Room</h3>
+        <div class="article-meta-row"><span>17.08.2025</span><span class="tag">poem</span></div>
+        <div class="article-description">my ark</div>
+      </div>
+    </a>
+
+    <a href="writings/littlecreatures.html" class="article-link">
+      <div class="article-item" data-category="journal">
+        <h3>little creatures</h3>
+        <div class="article-meta-row"><span>17.08.2025</span><span class="tag">journal</span></div>
+        <div class="article-description">this is (not) a test</div>
+      </div>
+    </a>
+  </div>
+</section>
+
 <footer>© 2026 maja braumberger. all rights reserved.</footer>
 <navigation-menu></navigation-menu>
 <script>
   const richChars = ["+", "#", "x", "*", "+", "''", ":", ",", ".", " ", " "];
+  const scrambleChars = "+#x*:./\\";
   
   function generateAsciiGrid(width, height, step, maxSteps, type) {
-      let str = "";
-      const centerX = width / 2;
-      const centerY = height / 2;
-      let progress = step / maxSteps;
-      const feather = 0.5;
+    let str = "";
+    const centerX = width / 2;
+    const centerY = height / 2;
+    let progress = step / maxSteps;
+    const feather = 0.5;
 
-      for (let y = 0; y < height; y++) {
-          for (let x = 0; x < width; x++) {
-              const dx = (x - centerX) / (centerX * 1.2);
-              const dy = (y - centerY) / centerY;
-              const dist = Math.sqrt(dx * dx + dy * dy);
+    for (let y = 0; y < height; y++) {
+      for (let x = 0; x < width; x++) {
+        const dx = (x - centerX) / (centerX * 1.2);
+        const dy = (y - centerY) / centerY;
+        const dist = Math.sqrt(dx * dx + dy * dy);
 
-              let radius = type === "out" ? (1 - progress) : progress;
-              radius *= 1.5; 
+        let radius = type === "out" ? (1 - progress) : progress;
+        radius *= 1.5; 
 
-              let probability = (radius + feather - dist) / (feather * 2);
-              probability = Math.max(0, Math.min(1, probability));
+        let probability = (radius + feather - dist) / (feather * 2);
+        probability = Math.max(0, Math.min(1, probability));
 
-              if (Math.random() < probability) {
-                  const charPool = probability > 0.4 ? richChars : [".", ":", "·", " "];
-                  str += charPool[Math.floor(Math.random() * charPool.length)];
-              } else {
-                  str += Math.random() > 0.995 ? "·" : " ";
-              }
-          }
-          str += "\n";
+        if (Math.random() < probability) {
+          const charPool = probability > 0.4 ? richChars : [".", ":", "·", " "];
+          str += charPool[Math.floor(Math.random() * charPool.length)];
+        } else {
+          str += Math.random() > 0.995 ? "·" : " ";
+        }
       }
-      return str;
+      str += "\n";
+    }
+    return str;
   }
 
   async function animateAscii(overlay, type = "out") {
-      overlay.style.opacity = "1";
-      const steps = 15; 
-      const frameTime = 30; 
+    overlay.style.opacity = "1";
+    const steps = 15; 
+    const frameTime = 30; 
 
-      for (let i = 0; i <= steps; i++) {
-          overlay.innerText = generateAsciiGrid(13, 9, i, steps, type);
-          await new Promise(r => setTimeout(r, frameTime));
-      }
-      
-      if (type === "out") {
-          overlay.style.opacity = "1"; 
-      } else {
-          overlay.style.opacity = "0"; 
-          overlay.innerText = "";
-      }
+    for (let i = 0; i <= steps; i++) {
+      overlay.innerText = generateAsciiGrid(13, 9, i, steps, type);
+      await new Promise(r => setTimeout(r, frameTime));
+    }
+    
+    if (type === "out") {
+      overlay.style.opacity = "1"; 
+    } else {
+      overlay.style.opacity = "0"; 
+      overlay.innerText = "";
+    }
   }
 
-  async function filterWorks(category, clickedLink) {
-      const works = document.querySelectorAll(".work-link");
-      
-      document.querySelectorAll('.filter-links a').forEach(l => l.classList.remove('active-filter'));
-      clickedLink.classList.add('active-filter');
+  function scrambleAllAtOnce(element, targetText) {
+    if (!element) return;
+    clearInterval(element._scrambleTimer);
+    let frame = 0;
+    const totalFrames = 3;
 
-      const toHide = [];
-      const toShow = [];
+    element._scrambleTimer = setInterval(() => {
+      if (frame >= totalFrames) {
+        clearInterval(element._scrambleTimer);
+        element.textContent = targetText;
+        return;
+      }
+      element.textContent = targetText
+        .split("")
+        .map(char => (char === " " ? " " : scrambleChars[Math.floor(Math.random() * scrambleChars.length)]))
+        .join("");
+      frame++;
+    }, 35);
+  }
 
-      works.forEach(link => {
-          const isMatch = (category === 'all' || link.dataset.category === category);
-          const isVisible = link.style.display !== "none";
+  async function filterWorks(category, clickedLink, updateHash = true) {
+    const works = document.querySelectorAll(".work-link");
+    const targetLink = clickedLink || document.querySelector(`#filter-bar a[data-filter="${category}"]`);
+    if (!targetLink) return;
 
-          if (isVisible && !isMatch) toHide.push(link);
-          else if (!isVisible && isMatch) toShow.push(link);
+    document.querySelectorAll('#filter-bar a:not(.rss-cell)').forEach(l => l.classList.remove('active-filter'));
+    targetLink.classList.add('active-filter');
+
+    const labelEl = targetLink.querySelector('.label');
+    if (labelEl) scrambleAllAtOnce(labelEl, targetLink.dataset.label);
+
+    if (updateHash) {
+      history.replaceState(null, "", category === "all" ? window.location.pathname : `#${category}`);
+    }
+
+    const toHide = [];
+    const toShow = [];
+
+    works.forEach(link => {
+      const isMatch = (category === 'all' || link.dataset.category === category);
+      const isVisible = link.style.display !== "none";
+
+      if (isVisible && !isMatch) toHide.push(link);
+      else if (!isVisible && isMatch) toShow.push(link);
+    });
+
+    if (toHide.length > 0) {
+      toHide.forEach(async (link) => {
+        const overlay = link.querySelector('.ascii-overlay');
+        link.style.pointerEvents = "none";
+        await animateAscii(overlay, "out");
+        link.style.display = "none";
       });
+    }
 
-      if (toHide.length > 0) {
-          toHide.forEach(async (link) => {
-              const overlay = link.querySelector('.ascii-overlay');
-              link.style.pointerEvents = "none";
-              await animateAscii(overlay, "out");
-              link.style.display = "none";
-          });
-      }
+    if (toShow.length > 0) {
+      toShow.forEach(link => {
+        link.style.display = "block";
+        const overlay = link.querySelector('.ascii-overlay');
+        overlay.innerText = ""; 
+        animateAscii(overlay, "in").then(() => {
+          link.style.pointerEvents = "auto";
+        });
+      });
+    }
+  }
 
-      if (toShow.length > 0) {
-          toShow.forEach(link => {
-              link.style.display = "block";
-              const overlay = link.querySelector('.ascii-overlay');
-              overlay.innerText = ""; 
-              animateAscii(overlay, "in").then(() => {
-                  link.style.pointerEvents = "auto";
-              });
-          });
+  function filterArticles(category, clickedLink) {
+    const articles = document.querySelectorAll("#articles .article-item");
+    articles.forEach(article => {
+      const artCat = article.getAttribute("data-category");
+      const isVisible = (category === 'all' || artCat === category);
+      article.parentElement.style.display = isVisible ? "block" : "none";
+    });
+
+    document.querySelectorAll('#writings-filter-bar a').forEach(link => link.classList.remove('active-filter'));
+    if (clickedLink) {
+      clickedLink.classList.add('active-filter');
+      const labelEl = clickedLink.querySelector('.label');
+      if (labelEl && clickedLink.dataset.label) {
+        scrambleAllAtOnce(labelEl, clickedLink.dataset.label);
       }
+    }
   }
 
   const mediaElements = document.querySelectorAll('img, video');
@@ -356,38 +743,113 @@ body {
   const totalMedia = mediaElements.length;
 
   function hidePreloader() {
-      if (preloader && !preloader.classList.contains('hidden')) {
-          if (bar) bar.style.width = '100%';
-          setTimeout(() => preloader.classList.add('hidden'), 300);
-      }
+    if (preloader && !preloader.classList.contains('hidden')) {
+      if (bar) bar.style.width = '100%';
+      setTimeout(() => preloader.classList.add('hidden'), 300);
+    }
   }
 
   function updateProgress() {
-      loadedCount++;
-      if (totalMedia > 0) {
-          const percentage = (loadedCount / totalMedia) * 100;
-          if (bar) bar.style.width = percentage + '%';
-          if (loadedCount >= totalMedia) hidePreloader();
-      }
+    loadedCount++;
+    if (totalMedia > 0) {
+      const percentage = (loadedCount / totalMedia) * 100;
+      if (bar) bar.style.width = percentage + '%';
+      if (loadedCount >= totalMedia) hidePreloader();
+    }
   }
 
   if (totalMedia === 0) hidePreloader();
   else {
-      mediaElements.forEach(media => {
-          if (media.tagName.toLowerCase() === 'img') {
-              if (media.complete) updateProgress();
-              else { media.addEventListener('load', updateProgress); media.addEventListener('error', updateProgress); }
-          }
-      });
+    mediaElements.forEach(media => {
+      if (media.tagName.toLowerCase() === 'img') {
+        if (media.complete) updateProgress();
+        else { media.addEventListener('load', updateProgress); media.addEventListener('error', updateProgress); }
+      }
+    });
   }
 
   window.addEventListener('DOMContentLoaded', () => {
-      const grid = document.getElementById("works-grid");
-      if (grid) {
-          const cards = Array.from(grid.querySelectorAll('.work-link'));
-          cards.sort((a, b) => new Date(b.dataset.date.split('.').reverse().join('-')) - new Date(a.dataset.date.split('.').reverse().join('-')));
-          cards.forEach(c => grid.appendChild(c));
+    const grid = document.getElementById("works-grid");
+    const cards = Array.from(grid.querySelectorAll('.work-link'));
+
+    if (grid) {
+      cards.sort((a, b) => new Date(b.dataset.date.split('.').reverse().join('-')) - new Date(a.dataset.date.split('.').reverse().join('-')));
+      cards.forEach(c => grid.appendChild(c));
+    }
+
+    document.querySelectorAll('#filter-bar a:not(.rss-cell)').forEach(link => {
+      const category = link.dataset.filter;
+      const count = category === 'all' 
+        ? cards.length 
+        : cards.filter(c => c.dataset.category === category).length;
+      
+      const countSpan = link.querySelector('.count');
+      if (countSpan) {
+        countSpan.textContent = String(count).padStart(2, '0');
       }
+      if (count === 0) {
+        link.classList.add('empty-cat');
+      }
+
+      link.addEventListener('mouseenter', () => {
+        const labelEl = link.querySelector('.label');
+        if (labelEl) scrambleAllAtOnce(labelEl, link.dataset.label);
+      });
+
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        filterWorks(category, link, true);
+      });
+    });
+
+    const articlesContainer = document.getElementById("articles");
+    const articleLinks = Array.from(articlesContainer.querySelectorAll('.article-link'));
+
+    if (articlesContainer) {
+      articleLinks.sort((a, b) => {
+        const dateA = new Date(a.querySelector('.article-meta-row span').textContent.trim().split('.').reverse().join('-'));
+        const dateB = new Date(b.querySelector('.article-meta-row span').textContent.trim().split('.').reverse().join('-'));
+        return dateB - dateA;
+      });
+      articleLinks.forEach(link => articlesContainer.appendChild(link));
+    }
+
+    document.querySelectorAll('#writings-filter-bar a').forEach(link => {
+      const category = link.dataset.filter;
+      const count = category === 'all'
+        ? articleLinks.length
+        : articleLinks.filter(l => l.querySelector('.article-item').dataset.category === category).length;
+
+      const countSpan = link.querySelector('.w-count');
+      if (countSpan) {
+        countSpan.textContent = String(count).padStart(2, '0');
+      }
+      if (count === 0) {
+        link.classList.add('empty-cat');
+      }
+
+      link.addEventListener('mouseenter', () => {
+        const labelEl = link.querySelector('.label');
+        if (labelEl && link.dataset.label) scrambleAllAtOnce(labelEl, link.dataset.label);
+      });
+
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        filterArticles(category, link);
+      });
+    });
+
+    const initialHash = window.location.hash.replace("#", "");
+    if (initialHash && document.querySelector(`#filter-bar a[data-filter="${initialHash}"]:not(.empty-cat)`)) {
+      filterWorks(initialHash, null, false);
+    }
+  });
+
+  window.addEventListener('hashchange', () => {
+    const hash = window.location.hash.replace("#", "") || "all";
+    if (document.querySelector(`#filter-bar a[data-filter="${hash}"]`)) {
+      filterWorks(hash, null, false);
+    }
   });
 
   window.addEventListener('load', hidePreloader);
