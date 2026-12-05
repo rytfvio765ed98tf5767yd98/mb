@@ -51,8 +51,7 @@
       overflow: hidden;
     }
 
-    .section-heading h1,
-    .section-heading h2 {
+    .section-heading h1 {
       display: inline-block;
       margin: 0;
       padding: 0;
@@ -64,6 +63,27 @@
       color: #c8c8c8;
       white-space: nowrap;
       filter: url(#poster-font-grain);
+      user-select: none;
+    }
+
+    .writings-bar .section-heading--subtle {
+      width: 100%;
+      margin: 0 0 12px;
+      overflow: visible;
+    }
+
+    .writings-bar .section-heading--subtle h2 {
+      display: inline-block;
+      margin: 0;
+      padding: 0;
+      font-weight: 400;
+      text-transform: lowercase;
+      font-size: clamp(1.35rem, 2.3vw, 1.85rem);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      color: #b5b5b5;
+      white-space: nowrap;
+      filter: url(#writings-grain);
       user-select: none;
     }
 
@@ -250,11 +270,6 @@
       gap: 0;
     }
 
-    .writings-bar .section-heading {
-      width: 100%;
-      margin: 0 0 12px;
-    }
-
     .writings-filters {
       width: 100%;
       border-top: 1px solid #222;
@@ -413,10 +428,10 @@
         width: 95%;
         margin: 0 auto 25px;
       }
-      .writings-bar .section-heading {
+      .writings-bar .section-heading--subtle {
         margin: 0 0 10px;
       }
-      .writings-bar .section-heading,
+      .writings-bar .section-heading--subtle,
       .writings-bar .writings-filters {
         width: 100%;
       }
@@ -467,6 +482,19 @@
       </feComponentTransfer>
       <feComposite in="grainDark" in2="displaced" operator="in" result="maskedGrain" />
       <feBlend in="maskedGrain" in2="displaced" mode="multiply" />
+    </filter>
+
+    <filter id="writings-grain" x="-4%" y="-4%" width="108%" height="108%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.92" numOctaves="2" seed="29" result="wNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="wNoise" scale="0.8" xChannelSelector="R" yChannelSelector="G" result="wDisplaced" />
+      <feColorMatrix in="wNoise" type="saturate" values="0" result="wMono" />
+      <feComponentTransfer in="wMono" result="wGrainSoft">
+        <feFuncR type="linear" slope="0.24" intercept="0.76" />
+        <feFuncG type="linear" slope="0.24" intercept="0.76" />
+        <feFuncB type="linear" slope="0.24" intercept="0.76" />
+      </feComponentTransfer>
+      <feComposite in="wGrainSoft" in2="wDisplaced" operator="in" result="wMasked" />
+      <feBlend in="wMasked" in2="wDisplaced" mode="multiply" />
     </filter>
   </defs>
 </svg>
@@ -581,7 +609,7 @@
 
 <section class="writings-section" id="writings">
   <div class="writings-bar">
-    <div class="section-heading">
+    <div class="section-heading--subtle">
       <h2>writings</h2>
       <br><br>
     </div>
@@ -671,7 +699,7 @@
 
   function fitHeadingsToWidth() {
     document.querySelectorAll('.section-heading').forEach(box => {
-      const heading = box.querySelector('h1, h2');
+      const heading = box.querySelector('h1');
       if (!heading) return;
       heading.style.transform = 'none';
       heading.style.fontSize = '64px';
