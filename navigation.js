@@ -43,7 +43,7 @@ class NavigationMenu extends HTMLElement {
         .logo-island a { display: block; height: 111%; }
         .logo-island img { height: 100%; filter: grayscale(1) brightness(2); }
 
-        /* --- ZMODYFIKOWANE KAFELKI DESKTOPOWE --- */
+
         .tile {
           flex: 1; display: flex; justify-content: center; align-items: center; 
           background-color: #000;
@@ -54,7 +54,6 @@ class NavigationMenu extends HTMLElement {
           text-transform: uppercase;
         }
 
-        /* Biała kurtyna zjeżdżająca z góry w dół */
         .tile::before {
           content: ''; 
           position: absolute; 
@@ -69,7 +68,7 @@ class NavigationMenu extends HTMLElement {
           transform: translateY(0); 
         }
 
-        /* Tekst i ikona z mix-blend-mode: difference */
+
         .tile .tile-label,
         .tile img.sitemap-icon {
           position: relative;
@@ -479,7 +478,6 @@ class NavigationMenu extends HTMLElement {
       });
     }
 
-    // Podpięcie efektu scrambleText zarówno pod desktop (.wide-strip .tile), jak i mobile
     this.querySelectorAll('.wide-strip .tile, .mobile-primary-links a').forEach(tile => {
       const label = tile.querySelector('.tile-label');
       tile.addEventListener('mouseenter', () => scrambleText(label, tile.dataset.label));
