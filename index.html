@@ -18,7 +18,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-  
   <title>home | maja braumberger</title>
   
   <script src="navigation.js" defer></script>
@@ -44,10 +43,6 @@
 
 body {
   font-family: 'Sohne Breit', 'Space Mono', monospace;
-}
-  
-body {
- 
   font-size: 1rem;
   letter-spacing: 0.01em;
   color: #a0a0a0;
@@ -126,7 +121,6 @@ main {
   scrollbar-width: thin; 
   scrollbar-color: rgba(26, 26, 26, 0.62) #000000; 
 }
-
 
 .horizontal-film-strip::-webkit-scrollbar {
   height: 2px; 
@@ -331,7 +325,6 @@ main {
   cursor: pointer;
   background: none;
   border: none;
-
   letter-spacing: 2px;
   transition: 0.3s;
 }
@@ -366,39 +359,22 @@ main {
   bottom: 20px; 
   right: 20px; 
   width: 250px; 
-  background: linear-gradient(to top, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.8) 100%); 
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.96) 0%, rgba(0, 0, 0, 0.82) 100%); 
   border: 1px solid rgba(255, 255, 255, 0.1); 
   padding: 15px; 
   z-index: 2000; 
   box-shadow: 0 10px 30px rgba(0,0,0,0.5); 
   backdrop-filter: blur(4px); 
-  transition: opacity 0.3s ease, right 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: right 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: visible;
+  -webkit-mask-repeat: repeat;
+  mask-repeat: repeat;
+  -webkit-mask-size: 96px 96px;
+  mask-size: 96px 96px;
 }
 
-.widget-glitch-layer {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: #000;
-  color: #a0a0a0;
-  font-size: 200px;
-  line-height: 80px;
-  overflow: hidden;
-  opacity: 0;
-  pointer-events: none;
-  z-index: 2500;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  letter-spacing: 16px;
-  transition: opacity 0.1s ease;
-}
-
-#recent-writings-widget.glitch-active .widget-glitch-layer {
-  opacity: 1;
+#recent-writings-widget.desktop-closed {
+  right: -300px;
 }
 
 #recent-writings-widget.scroll-hidden {
@@ -406,16 +382,46 @@ main {
   pointer-events: none;
 }
 
+.desktop-close-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: none;
+
+  color: #777;
+  font-family: inherit;
+  font-size: 22px;
+  line-height: 1;
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  transition: color 0.2s ease, border-color 0.2s ease;
+  z-index: 10;
+}
+
+.desktop-close-btn:hover {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.activity-handle { 
+  display: none; 
+}
+
 .widget-status-container {
   margin-bottom: 15px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   padding-bottom: 10px;
+  padding-right: 18px;
 }
 
 #recent-writings-widget h4 { 
   margin: 0 0 10px 0; 
   font-size: 14px; 
-  letter-spacing: 2px; 
   color: #767676; 
   text-transform: uppercase; 
   border-bottom: 1px solid rgba(255, 255, 255, 0.1); 
@@ -485,17 +491,7 @@ main {
   margin-top: 40px; 
 }
   
-footer { 
-  width: 100%; 
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  color: #ffffff; 
-  font-size: 10px; 
-  z-index: 5; 
-  padding: 13px 15px; 
-  box-sizing: border-box;
-}
+
 
 @keyframes loading { 0% { width: 0%; } 100% { width: 100%; } }
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
@@ -513,10 +509,6 @@ footer {
   opacity: 0; 
   animation: fadeIn 1s ease forwards 0.5s; 
   text-align: center; 
-}
-
-.activity-handle { 
-  display: none; 
 }
 
 .rss-button { 
@@ -626,8 +618,13 @@ footer {
   .horizontal-film-strip-section {
     margin-top: 80dvh;
   }
+
+  .desktop-close-btn {
+    display: none !important;
+  }
   
-  #recent-writings-widget {
+  #recent-writings-widget,
+  #recent-writings-widget.desktop-closed {
     position: fixed;
     bottom: 210px;            
     right: -200px;            
@@ -639,15 +636,19 @@ footer {
     box-sizing: border-box;
     border: 1px solid rgba(255, 255, 255, 0.25);
     border-right: none;      
-    transition: right 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease; 
+    transition: right 0.3s cubic-bezier(0.16, 1, 0.3, 1); 
   }
 
   #recent-writings-widget.active {
     right: 0;
   }
 
-
   #recent-writings-widget.scroll-hidden {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  #recent-writings-widget.scroll-hidden .activity-handle {
     opacity: 0;
     pointer-events: none;
   }
@@ -671,7 +672,9 @@ footer {
     align-items: center;
     justify-content: center;
     gap: 10px;
-    border-radius: 0;            
+    border-radius: 0;
+    opacity: 1;
+    transition: opacity 0.25s ease;
   }
 
   .activity-handle span:first-child {
@@ -686,6 +689,7 @@ footer {
   .widget-status-container {
     margin-bottom: 8px;
     padding-bottom: 6px;
+    padding-right: 0;
   }
 
   #recent-writings-widget h4 {
@@ -757,7 +761,6 @@ footer {
 </div>
 
   <main>
-    
     <div class="hero-wrapper">
       <div class="video-hero" id="featuredSlider">
         <div class="slide active">
@@ -795,12 +798,10 @@ footer {
       </div>
     </div>
 
-
     <div class="horizontal-film-strip-section">
       <div class="horizontal-film-strip" id="horizontal-gallery">
       </div>
     </div>
-
 
     <div class="edge-to-edge-section">
       <img src="images/maja-braumberger-bg.webp" alt="Edge to Edge Photo" loading="lazy">
@@ -813,13 +814,12 @@ footer {
       </div>
     </div>
 
-   <div id="dynamic-content-container" style="width: 100%; min-height: 0px;"></div>
+    <div id="dynamic-content-container" style="width: 100%; min-height: 0px;"></div>
 
     <div id="recent-writings-widget">
-      <div class="widget-glitch-layer" id="widget-glitch-text"></div>
+      <button type="button" class="desktop-close-btn" id="desktop-close-btn" title="Close" aria-label="Close">×</button>
 
-      
-      <div class="activity-handle" onclick="document.getElementById('recent-writings-widget').classList.toggle('active')">
+      <div class="activity-handle" id="activity-handle-btn">
         <span>◀</span>
         <span class="activity-handle-text">RECENT ACTIVITY&nbsp;</span>
       </div>
@@ -838,19 +838,15 @@ footer {
     </div>
 
     <navigation-menu></navigation-menu>
-
-
-    
   </main>
 
- 
   <div id="lightbox">
     <button id="lightbox-close">exit</button>
     <img id="lightbox-img" src="" alt="Enlarged Photo">
   </div>
   
   <footer>
-    <p style="margin: 0; text-align: center;">© 2026 maja braumberger. all rights reserved.</p>
+
   </footer>
 
   <script>
@@ -886,7 +882,6 @@ footer {
     slider.addEventListener('mouseenter', stopSlider);
     slider.addEventListener('mouseleave', startSlider);
 
-    
     const horizontalGallery = document.getElementById('horizontal-gallery');
     const totalHorizontalPhotos = 3; 
     const horizontalBasePath = "images/index/horizontal/";
@@ -909,7 +904,7 @@ footer {
         const filmInner = document.createElement('div');
         filmInner.className = 'horizontal-film-inner';
 
-      if (i === 2) {
+        if (i === 2) {
           filmInner.id = 'middle-film-inner';
           const img = document.createElement('img');
           img.src = `${horizontalBasePath}2.webp`;
@@ -942,52 +937,49 @@ footer {
       }
     }
 
-function initLichenEmbedScroll() {
-  const middleInner = document.getElementById('middle-film-inner');
-  if (!middleInner) return;
+    function initLichenEmbedScroll() {
+      const middleInner = document.getElementById('middle-film-inner');
+      if (!middleInner) return;
 
-  let loaded = false;
-  let refreshInterval = null;
+      let loaded = false;
+      let refreshInterval = null;
 
-  function loadLichen() {
-    const existingIframe = middleInner.querySelector('iframe');
-    const initialImg = middleInner.querySelector('img');
+      function loadLichen() {
+        const existingIframe = middleInner.querySelector('iframe');
+        const initialImg = middleInner.querySelector('img');
 
-    if (existingIframe) {
+        if (existingIframe) {
+          existingIframe.style.opacity = '0';
+          setTimeout(() => {
+            existingIframe.src = `lichen.html?t=${Date.now()}`;
+            existingIframe.onload = () => {
+              existingIframe.style.opacity = '1';
+            };
+          }, 300);
+        } else if (initialImg) {
+          initialImg.style.opacity = '0';
+          setTimeout(() => {
+            middleInner.innerHTML = `<iframe src="lichen.html?t=${Date.now()}" title="Lichen"></iframe>`;
+            const iframe = middleInner.querySelector('iframe');
+            iframe.onload = () => {
+              iframe.classList.add('loaded');
+            };
+          }, 400);
+        }
+      }
 
-      existingIframe.style.opacity = '0';
-      setTimeout(() => {
-        existingIframe.src = `lichen.html?t=${Date.now()}`;
-        existingIframe.onload = () => {
-          existingIframe.style.opacity = '1';
-        };
-      }, 300);
-    } else if (initialImg) {
+      window.addEventListener('scroll', () => {
+        if (loaded) return;
+        const rect = middleInner.getBoundingClientRect();
+        const windowHeight = window.innerHeight;
 
-      initialImg.style.opacity = '0';
-      setTimeout(() => {
-        middleInner.innerHTML = `<iframe src="lichen.html?t=${Date.now()}" title="Lichen"></iframe>`;
-        const iframe = middleInner.querySelector('iframe');
-        iframe.onload = () => {
-          iframe.classList.add('loaded');
-        };
-      }, 400);
+        if (rect.top <= windowHeight * 0.5 && rect.bottom >= 0) {
+          loaded = true;
+          loadLichen();
+          refreshInterval = setInterval(loadLichen, 10000);
+        }
+      }, { passive: true });
     }
-  }
-
-  window.addEventListener('scroll', () => {
-    if (loaded) return;
-    const rect = middleInner.getBoundingClientRect();
-    const windowHeight = window.innerHeight;
-
-    if (rect.top <= windowHeight * 0.5 && rect.bottom >= 0) {
-      loaded = true;
-      loadLichen();
-
-      refreshInterval = setInterval(loadLichen, 10000);
-    }
-  }, { passive: true });
-}
 
     if (lightboxClose) {
       lightboxClose.addEventListener('click', () => {
@@ -1009,234 +1001,282 @@ function initLichenEmbedScroll() {
       }
     });
       
-async function fetchRandomQuote() {
-  const quoteDisplay = document.getElementById("quote-display");
-  try {
-    const response = await fetch('quotes.txt?t=' + Date.now());
-    const text = await response.text();
-    const lines = text.split('\n').filter(line => line.trim() !== '');
-    if (lines.length > 0) {
-      const randomLine = lines[Math.floor(Math.random() * lines.length)];
-      quoteDisplay.textContent = randomLine;
-    }
-  } catch (e) { console.log("Quotes file not found"); }
-}
-
-async function fetchRecentActivity() {
-  const widgetContent = document.getElementById("widget-content");
-  if (!widgetContent) return;
-  try {
-    const [writingsRes, worksRes] = await Promise.all([
-      fetch('./writings.html?t=' + Date.now()),
-      fetch('./works.html?t=' + Date.now())
-    ]);
-    const writingsHtml = writingsRes.ok ? await writingsRes.text() : "";
-    const worksHtml = worksRes.ok ? await worksRes.text() : "";
-    const parser = new DOMParser();
-    const items = [];
-
-    if (writingsHtml) {
-      const docW = parser.parseFromString(writingsHtml, 'text/html');
-      docW.querySelectorAll('.article-link').forEach(art => {
-        const title = art.querySelector('h3')?.textContent || 'Untitled';
-        const href = art.getAttribute('href');
-        const dateStr = art.querySelector('.article-meta-row span')?.textContent.trim() || "";
-        items.push({ title, dateStr, href, type: 'writing' });
-      });
+    async function fetchRandomQuote() {
+      const quoteDisplay = document.getElementById("quote-display");
+      try {
+        const response = await fetch('quotes.txt?t=' + Date.now());
+        const text = await response.text();
+        const lines = text.split('\n').filter(line => line.trim() !== '');
+        if (lines.length > 0) {
+          const randomLine = lines[Math.floor(Math.random() * lines.length)];
+          quoteDisplay.textContent = randomLine;
+        }
+      } catch (e) { console.log("Quotes file not found"); }
     }
 
-    if (worksHtml) {
-      const docWorks = parser.parseFromString(worksHtml, 'text/html');
-      docWorks.querySelectorAll('.work-link').forEach(work => {
-        const dateStrRaw = work.querySelector('.meta')?.textContent.split('|')[0].trim() || "";
-        if (dateStrRaw.includes('3000')) return; 
-        const title = work.querySelector('h3')?.textContent.replace('[pinned]', '').trim() || 'Untitled Work';
-        const href = work.getAttribute('href');
-        items.push({ title, dateStr: dateStrRaw, href, type: 'work' });
-      });
-    }
+    async function fetchRecentActivity() {
+      const widgetContent = document.getElementById("widget-content");
+      if (!widgetContent) return;
+      try {
+        const [writingsRes, worksRes] = await Promise.all([
+          fetch('./writings.html?t=' + Date.now()),
+          fetch('./works.html?t=' + Date.now())
+        ]);
+        const writingsHtml = writingsRes.ok ? await writingsRes.text() : "";
+        const worksHtml = worksRes.ok ? await worksRes.text() : "";
+        const parser = new DOMParser();
+        const items = [];
 
-    const sortedActivity = items.map(item => {
-      let timestamp = 0;
-      if (item.dateStr.includes('.')) {
-        const parts = item.dateStr.split('.');
-        if (parts.length === 3) { timestamp = new Date(`${parts[2]}-${parts[1]}-${parts[0]}`).getTime(); }
+        if (writingsHtml) {
+          const docW = parser.parseFromString(writingsHtml, 'text/html');
+          docW.querySelectorAll('.article-link').forEach(art => {
+            const title = art.querySelector('h3')?.textContent || 'Untitled';
+            const href = art.getAttribute('href');
+            const dateStr = art.querySelector('.article-meta-row span')?.textContent.trim() || "";
+            items.push({ title, dateStr, href, type: 'writing' });
+          });
+        }
+
+        if (worksHtml) {
+          const docWorks = parser.parseFromString(worksHtml, 'text/html');
+          docWorks.querySelectorAll('.work-link').forEach(work => {
+            const dateStrRaw = work.querySelector('.meta')?.textContent.split('|')[0].trim() || "";
+            if (dateStrRaw.includes('3000')) return; 
+            const title = work.querySelector('h3')?.textContent.replace('[pinned]', '').trim() || 'Untitled Work';
+            const href = work.getAttribute('href');
+            items.push({ title, dateStr: dateStrRaw, href, type: 'work' });
+          });
+        }
+
+        const sortedActivity = items.map(item => {
+          let timestamp = 0;
+          if (item.dateStr.includes('.')) {
+            const parts = item.dateStr.split('.');
+            if (parts.length === 3) { timestamp = new Date(`${parts[2]}-${parts[1]}-${parts[0]}`).getTime(); }
+          }
+          return { ...item, timestamp };
+        })
+        .filter(item => item.timestamp > 0) 
+        .sort((a, b) => b.timestamp - a.timestamp)
+        .slice(0, 3);
+
+        widgetContent.innerHTML = '';
+        if (sortedActivity.length === 0) {
+          widgetContent.innerHTML = '<p style="font-size:10px; color:#555; padding:10px;">No activity found.</p>';
+          return;
+        }
+
+        sortedActivity.forEach((item, index) => {
+          let prefix = '';
+          if (item.type === 'work') { prefix = '⧉&nbsp;| '; } 
+          else if (item.type === 'writing') { prefix = '✎&nbsp;| '; }
+          
+          const isNewest = index === 0 ? ' newest' : '';
+          
+          widgetContent.innerHTML += `
+            <a href="${item.href}" class="widget-item${isNewest}">
+              <span class="widget-title">${prefix}${item.title}</span>
+              <span class="widget-date">${item.dateStr}</span>
+            </a>`;
+        });
+      } catch (e) { 
+        console.error("Błąd fetch activity:", e);
+        widgetContent.innerHTML = '<p style="font-size:10px; color:#555; padding:10px;">Unavailable</p>'; 
       }
-      return { ...item, timestamp };
-    })
-    .filter(item => item.timestamp > 0) 
-    .sort((a, b) => b.timestamp - a.timestamp)
-    .slice(0, 3);
-
-    widgetContent.innerHTML = '';
-    if (sortedActivity.length === 0) {
-      widgetContent.innerHTML = '<p style="font-size:10px; color:#555; padding:10px;">No activity found.</p>';
-      return;
     }
 
-    sortedActivity.forEach((item, index) => {
-      let prefix = '';
-      if (item.type === 'work') { prefix = '⧉&nbsp;| '; } 
-      else if (item.type === 'writing') { prefix = '✎&nbsp;| '; }
+    function initAsciiFade() {
+      const overlay = document.getElementById('ascii-fade-overlay');
+      const canvas = document.getElementById('ascii-canvas');
+      const asciiShades = [" ", "░", "▒", "▓", "█"];
       
-      const isNewest = index === 0 ? ' newest' : '';
-      
-      widgetContent.innerHTML += `
-        <a href="${item.href}" class="widget-item${isNewest}">
-          <span class="widget-title">${prefix}${item.title}</span>
-          <span class="widget-date">${item.dateStr}</span>
-        </a>`;
-    });
-  } catch (e) { 
-    console.error("Błąd fetch activity:", e);
-    widgetContent.innerHTML = '<p style="font-size:10px; color:#555; padding:10px;">Unavailable</p>'; 
-  }
-}
+      document.addEventListener('click', function(e) {
+        const link = e.target.closest('.tile, .mobile-primary-links a');
+        if (!link) return;
+        if (link.getAttribute('target') === '_blank') return;
 
-function initAsciiFade() {
-  const overlay = document.getElementById('ascii-fade-overlay');
-  const canvas = document.getElementById('ascii-canvas');
-  const asciiShades = [" ", "░", "▒", "▓", "█"];
-  
-  document.addEventListener('click', function(e) {
-    const link = e.target.closest('.tile, .mobile-primary-links a');
-    if (!link) return;
-    if (link.getAttribute('target') === '_blank') return;
+        e.preventDefault(); 
+        const targetUrl = link.getAttribute('href');
+        if (!targetUrl || targetUrl === '#') return;
 
-    e.preventDefault(); 
-    const targetUrl = link.getAttribute('href');
-    if (!targetUrl || targetUrl === '#') return;
+        overlay.style.display = 'block';
+        overlay.style.pointerEvents = 'auto';
+        overlay.style.backgroundColor = 'transparent';
 
-    overlay.style.display = 'block';
-    overlay.style.pointerEvents = 'auto';
-    overlay.style.backgroundColor = 'transparent';
-
-    const charWidth = 9.6; 
-    const charHeight = 16;
-    const cols = Math.ceil(window.innerWidth / charWidth);
-    const rows = Math.ceil(window.innerHeight / charHeight);
-    
-    let matrix = Array.from({ length: rows }, () => new Array(cols).fill(0));
-
-    function render() {
-      let text = "";
-      for (let r = 0; r < rows; r++) {
-        text += matrix[r].map(val => asciiShades[val]).join("") + "\n";
-      }
-      canvas.textContent = text;
-    }
-
-    const totalCells = cols * rows;
-    let cellsFinished = 0;
-    
-    const fadeInterval = setInterval(() => {
-      const changesPerTick = Math.ceil(totalCells * 0.12); 
-
-      for (let i = 0; i < changesPerTick; i++) {
-        let r = Math.floor(Math.random() * rows);
-        let c = Math.floor(Math.random() * cols);
+        const charWidth = 9.6; 
+        const charHeight = 16;
+        const cols = Math.ceil(window.innerWidth / charWidth);
+        const rows = Math.ceil(window.innerHeight / charHeight);
         
-        if (matrix[r][c] < asciiShades.length - 1) {
-          matrix[r][c]++;
-          if (matrix[r][c] === asciiShades.length - 1) {
-            cellsFinished++;
+        let matrix = Array.from({ length: rows }, () => new Array(cols).fill(0));
+
+        function render() {
+          let text = "";
+          for (let r = 0; r < rows; r++) {
+            text += matrix[r].map(val => asciiShades[val]).join("") + "\n";
+          }
+          canvas.textContent = text;
+        }
+
+        const totalCells = cols * rows;
+        let cellsFinished = 0;
+        
+        const fadeInterval = setInterval(() => {
+          const changesPerTick = Math.ceil(totalCells * 0.12); 
+
+          for (let i = 0; i < changesPerTick; i++) {
+            let r = Math.floor(Math.random() * rows);
+            let c = Math.floor(Math.random() * cols);
+            
+            if (matrix[r][c] < asciiShades.length - 1) {
+              matrix[r][c]++;
+              if (matrix[r][c] === asciiShades.length - 1) {
+                cellsFinished++;
+              }
+            }
+          }
+
+          render();
+
+          if (cellsFinished >= totalCells * 0.95) {
+            clearInterval(fadeInterval);
+            overlay.style.backgroundColor = 'rgba(0, 0, 0, 0.16)';
+            setTimeout(() => {
+              window.location.href = targetUrl;
+            }, 100);
+          }
+        }, 30);
+      });
+    }
+
+    function initScrollWidgetHide() {
+      const widget = document.getElementById('recent-writings-widget');
+      const handleBtn = document.getElementById('activity-handle-btn');
+      const closeBtn = document.getElementById('desktop-close-btn');
+      if (!widget) return;
+
+      if (closeBtn) {
+        closeBtn.addEventListener('click', () => {
+          widget.classList.add('desktop-closed');
+        });
+      }
+
+      const maskCanvas = document.createElement('canvas');
+      const size = 96;
+      maskCanvas.width = size;
+      maskCanvas.height = size;
+      const maskCtx = maskCanvas.getContext('2d');
+
+      const totalPixels = size * size;
+      const thresholds = new Float32Array(totalPixels);
+      for (let i = 0; i < totalPixels; i++) {
+        thresholds[i] = Math.random();
+      }
+
+      function applyCrumbleMask(density) {
+        if (density >= 1) {
+          widget.style.webkitMaskImage = 'none';
+          widget.style.maskImage = 'none';
+          return;
+        }
+        const imgData = maskCtx.createImageData(size, size);
+        const data = imgData.data;
+
+        for (let i = 0; i < totalPixels; i++) {
+          const jittered = thresholds[i] + (Math.random() - 0.5) * 0.14;
+          const visible = jittered < density;
+          const idx = i * 4;
+          data[idx + 3] = visible ? (185 + Math.random() * 70) : 0;
+        }
+        maskCtx.putImageData(imgData, 0, 0);
+        const url = `url(${maskCanvas.toDataURL()})`;
+        widget.style.webkitMaskImage = url;
+        widget.style.maskImage = url;
+      }
+
+      let lastScrollTop = 0;
+      const scrollThreshold = 30;
+      let crumbleTimer = null;
+      let isHiddenState = false;
+
+      function animateCrumble(show) {
+        clearInterval(crumbleTimer);
+        let step = 0;
+        const totalSteps = 8;
+
+        if (show) {
+          widget.classList.remove('scroll-hidden');
+        }
+
+        crumbleTimer = setInterval(() => {
+          step++;
+          const progress = step / totalSteps;
+          const density = show ? progress : (1 - progress);
+          applyCrumbleMask(Math.max(0, Math.min(1, density)));
+
+          if (step >= totalSteps) {
+            clearInterval(crumbleTimer);
+            crumbleTimer = null;
+            if (!show) {
+              widget.classList.add('scroll-hidden');
+            } else {
+              applyCrumbleMask(1);
+            }
+          }
+        }, 38);
+      }
+
+      if (handleBtn) {
+        handleBtn.addEventListener('click', () => {
+          const willOpen = !widget.classList.contains('active');
+          widget.classList.toggle('active', willOpen);
+          isHiddenState = !willOpen;
+          animateCrumble(willOpen);
+        });
+      }
+
+      window.addEventListener('scroll', function() {
+        let currentScrollTop = window.pageYOffset || document.documentElement.scrollTop;
+        const isNearBottom = (window.innerHeight + currentScrollTop) >= (document.documentElement.scrollHeight - 120);
+
+        if (isNearBottom) {
+          if (!isHiddenState) {
+            isHiddenState = true;
+            animateCrumble(false);
+          }
+          return;
+        }
+
+        if (currentScrollTop > lastScrollTop && currentScrollTop > scrollThreshold) {
+          if (!isHiddenState) {
+            isHiddenState = true;
+            animateCrumble(false);
+          }
+        } else if (currentScrollTop < lastScrollTop) {
+          if (isHiddenState) {
+            isHiddenState = false;
+            animateCrumble(true);
           }
         }
-      }
 
-      render();
-
-      if (cellsFinished >= totalCells * 0.95) {
-        clearInterval(fadeInterval);
-        overlay.style.backgroundColor = 'rgba(0, 0, 0, 0.16)';
+        lastScrollTop = currentScrollTop <= 0 ? 0 : currentScrollTop;
+      }, { passive: true });
+    }
+        
+    window.addEventListener('load', function() {
+      const preloader = document.getElementById('preloader');
+      fetchRandomQuote();
+      fetchRecentActivity(); 
+      initAsciiFade();
+      initLichenEmbedScroll();
+      initScrollWidgetHide();
+      
+      if (preloader) {
         setTimeout(() => {
-          window.location.href = targetUrl;
-        }, 100);
+          preloader.classList.add('hidden');
+        }, 4500);
       }
-    }, 30);
-  });
-}
-
-function initScrollWidgetHide() {
-  const widget = document.getElementById('recent-writings-widget');
-  const glitchLayer = document.getElementById('widget-glitch-text');
-  if (!widget || !glitchLayer) return;
-
-  let lastScrollTop = 0;
-  const scrollThreshold = 30;
-  let glitchInterval = null;
-  const glitchChars = "#░▒▓█";
-
-  function startGlitch() {
-    widget.classList.add('glitch-active');
-    if (glitchInterval) clearInterval(glitchInterval);
-    
-    glitchInterval = setInterval(() => {
-      let text = "";
-      for (let i = 0; i < 45; i++) {
-        text += glitchChars[Math.floor(Math.random() * glitchChars.length)];
-        if (i % 15 === 0 && i > 0) text += "\n";
-      }
-      glitchLayer.textContent = text;
-    }, 45);
-  }
-
-  function stopGlitch() {
-    if (glitchInterval) {
-      clearInterval(glitchInterval);
-      glitchInterval = null;
-    }
-    widget.classList.remove('glitch-active');
-    glitchLayer.textContent = "";
-  }
-
-  window.addEventListener('scroll', function() {
-    let currentScrollTop = window.pageYOffset || document.documentElement.scrollTop;
-    const isNearBottom = (window.innerHeight + currentScrollTop) >= (document.documentElement.scrollHeight - 120);
-
-    if (isNearBottom) {
-      if (!widget.classList.contains('scroll-hidden')) {
-        startGlitch();
-        widget.classList.add('scroll-hidden');
-        setTimeout(stopGlitch, 350);
-      }
-      return;
-    }
-
-    if (currentScrollTop > lastScrollTop && currentScrollTop > scrollThreshold) {
-      if (!widget.classList.contains('scroll-hidden')) {
-        startGlitch();
-        widget.classList.add('scroll-hidden');
-        setTimeout(stopGlitch, 350);
-      }
-    } 
-    else if (currentScrollTop < lastScrollTop) {
-      if (widget.classList.contains('scroll-hidden')) {
-        widget.classList.remove('scroll-hidden');
-        startGlitch();
-        setTimeout(stopGlitch, 350);
-      }
-    }
-
-    lastScrollTop = currentScrollTop <= 0 ? 0 : currentScrollTop;
-  }, { passive: true });
-}
-    
-window.addEventListener('load', function() {
-  const preloader = document.getElementById('preloader');
-  fetchRandomQuote();
-  fetchRecentActivity(); 
-  initAsciiFade();
-  initLichenEmbedScroll();
-  initScrollWidgetHide();
-  
-  if (preloader) {
-   
-    setTimeout(() => {
-      preloader.classList.add('hidden');
-    }, 4500);
-  }
-});
+    });
   </script>
 </body>
 </html>
