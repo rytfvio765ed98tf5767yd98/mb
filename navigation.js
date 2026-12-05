@@ -76,8 +76,8 @@ class NavigationMenu extends HTMLElement {
           right: 0 !important;
           width: 100vw !important;
           max-width: none !important;
-          height: calc(6vh + 1px);
-          min-height: 45px;
+          height: 32px;
+          min-height: 32px;
           background-color: rgb(0, 0, 0);
           z-index: 9990;
           display: flex !important;
@@ -89,13 +89,10 @@ class NavigationMenu extends HTMLElement {
           border-top: 1px solid rgba(255, 255, 255, 0.1);
           color: rgba(255, 255, 255, 0.75);
           text-transform: lowercase;
-
-     
           transform: translateY(100%);
           transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
           will-change: transform;
         }
-
 
         footer.bottom-strip.is-visible {
           transform: translateY(0);
@@ -106,8 +103,8 @@ class NavigationMenu extends HTMLElement {
           display: flex;
           align-items: center;
           justify-content: flex-start;
-          padding-left: 16px;
-          font-size: 1.2vh;
+          padding-left: 14px;
+          font-size: 11px;
           letter-spacing: 1.5px;
           white-space: nowrap;
         }
@@ -121,10 +118,10 @@ class NavigationMenu extends HTMLElement {
           justify-content: center;
           text-decoration: none;
           color: white;
-          font-size: 1.3vh;
+          font-size: 11px;
           letter-spacing: 2px;
           text-transform: lowercase;
-          padding: 0 24px;
+          padding: 0 18px;
           border-left: 1px solid rgba(255, 255, 255, 0.1);
           position: relative;
           overflow: hidden;
@@ -158,77 +155,144 @@ class NavigationMenu extends HTMLElement {
           .wide-strip { display: none !important; }
           .mobile-top-bar {
             display: flex; flex-direction: row; position: fixed; top: 0; left: 0;
-            width: 100%; height: 80px; background-color: #050505;
+            width: 100%; height: 70px; background-color: #000;
             align-items: stretch; justify-content: space-between; z-index: 9999;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            border-bottom: 1px solid #262626;
           }
           .mobile-logo-left {
             height: 100%; display: flex; align-items: center; justify-content: center;
-            background-color: #000; padding: 0 20px;
+            background-color: #000; padding: 0 16px;
+            border-right: 1px solid #1a1a1a;
           }
-          .mobile-logo-left img { height: 80px; filter: grayscale(1) brightness(2); }
+          .mobile-logo-left img { height: 58px; filter: grayscale(1) brightness(2); }
           .mobile-actions-right { display: flex; align-items: stretch; }
           .sitemap-btn {
-            display: flex; align-items: center; color: rgba(255, 255, 255, 0.85);
-            text-decoration: none; font-size: 12px; padding: 0 16px;
-            background-color: #000; border-left: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex; align-items: center; color: #ccc;
+            text-decoration: none; font-size: 12px; letter-spacing: 1px;
+            padding: 0 14px;
+            background-color: #000; border-left: 1px solid #262626;
             text-transform: lowercase;
+            -webkit-tap-highlight-color: transparent;
+          }
+          .sitemap-btn:active {
+            background-color: #161616;
+            color: #fff;
           }
 
           .sitemap-btn img.sitemap-icon {
-            height: 30px;
+            height: 24px;
             width: auto;
-            margin-right: 6px;
+            margin-right: 7px;
             vertical-align: middle;
             filter: grayscale(1) brightness(2);
           }
 
           .hamburger-btn {
-            display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
-            height: 100%; padding: 0 20px; background-color: #000;
-            border-left: 1px solid rgba(255, 255, 255, 0.1);
+            display: inline-flex; align-items: center; justify-content: center;
+            gap: 8px; cursor: pointer;
+            height: 100%; min-width: 108px; padding: 0 18px; background-color: #000;
+            border-left: 1px solid #262626;
             text-transform: uppercase;
+            position: relative;
+            overflow: hidden;
+            user-select: none;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
           }
+
+          .hamburger-btn::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: #fff;
+            transform: translateY(102%);
+            transition: transform 0.16s steps(3);
+            z-index: 1;
+          }
+
+          .mobile-menu-checkbox:checked ~ .mobile-top-bar .hamburger-btn::before {
+            transform: translateY(0);
+          }
+
+          .hamburger-text-left,
+          .hamburger-text-right,
+          .hamburger-icon {
+            position: relative;
+            z-index: 2;
+            mix-blend-mode: difference;
+          }
+
           .hamburger-text-left, .hamburger-text-right {
-            color: #fff; font-size: 16px; font-weight: 700; transition: 0.25s;
+            color: #fff;
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
           }
-          .hamburger-icon { width: 14px; height: 12px; position: relative; }
+
+          .hamburger-icon {
+            width: 18px;
+            height: 14px;
+            position: relative;
+            flex-shrink: 0;
+          }
+
           .hamburger-icon span {
-            display: block; width: 100%; height: 2px; background: white;
-            position: absolute; transition: 0.3s;
+            display: block;
+            width: 100%;
+            height: 2px;
+            background: #fff;
+            position: absolute;
+            left: 0;
+            transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), top 0.25s ease, opacity 0.2s ease;
           }
-          .hamburger-icon span:nth-child(1) { top: 0px; }
-          .hamburger-icon span:nth-child(2) { top: 5px; }
-          .hamburger-icon span:nth-child(3) { top: 10px; }
+          .hamburger-icon span:nth-child(1) { top: 1px; }
+          .hamburger-icon span:nth-child(2) { top: 6px; }
+          .hamburger-icon span:nth-child(3) { top: 11px; }
 
           .mobile-menu-checkbox:checked ~ .mobile-top-bar .hamburger-icon span:nth-child(1) {
-            top: 5px; transform: rotate(45deg);
+            top: 6px; transform: rotate(45deg);
           }
           .mobile-menu-checkbox:checked ~ .mobile-top-bar .hamburger-icon span:nth-child(2) {
             opacity: 0;
           }
           .mobile-menu-checkbox:checked ~ .mobile-top-bar .hamburger-icon span:nth-child(3) {
-            top: 5px; transform: rotate(-45deg);
+            top: 6px; transform: rotate(-45deg);
           }
 
           .mobile-nav-overlay {
-            display: flex; position: fixed; top: 80px; left: 0; right: 0; bottom: 0;
-            background: #050505; z-index: 9998; flex-direction: column; align-items: center;
+            display: flex;
+            position: fixed;
+            top: 70px;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: #000;
+            z-index: 9998;
+            flex-direction: column;
+            align-items: center;
             justify-content: center;
-            padding: 20px; opacity: 0; pointer-events: none;
-            transition: 0.3s;
+            padding: 20px 16px;
+            box-sizing: border-box;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.18s steps(3);
+            overflow-y: auto;
           }
+
           .mobile-menu-checkbox:checked ~ .mobile-nav-overlay {
-            opacity: 1; pointer-events: auto;
+            opacity: 1;
+            pointer-events: auto;
           }
 
           .mobile-primary-links {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 15px;
             width: 100%;
-            max-width: 420px;
+            max-width: 440px;
             margin: 0 auto;
+            border-top: 1px solid #262626;
+            border-left: 1px solid #262626;
+            background: #000;
           }
 
           .mobile-primary-links a {
@@ -237,55 +301,60 @@ class NavigationMenu extends HTMLElement {
             justify-content: center;
             aspect-ratio: 1 / 1;
             text-decoration: none;
-            transition: all 0.2s;
-            text-align: center;
-            padding: 10px;
+            padding: 16px;
             box-sizing: border-box;
             text-transform: uppercase;
+            text-align: center;
+            border-right: 1px solid #262626;
+            border-bottom: 1px solid #262626;
+            background: #000;
+            position: relative;
+            overflow: hidden;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
           }
 
-          .tile-main {
-            background: rgba(0, 0, 0, 0.5);
-            border: 1px solid rgba(255, 255, 255, 0.2);
+          .mobile-primary-links a::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: #fff;
+            transform: translateY(102%);
+            transition: transform 0.16s steps(3);
+            z-index: 1;
+          }
+
+          .mobile-primary-links a:hover::before,
+          .mobile-primary-links a:active::before,
+          .mobile-primary-links a.is-pressed::before {
+            transform: translateY(0);
+          }
+
+          .mobile-primary-links .tile-label {
+            position: relative;
+            z-index: 2;
             color: #fff;
-            font-size: 14px;
-            letter-spacing: 1px;
-          }
-
-          .tile-main:hover {
-            background: rgba(255, 255, 255, 0.08);
-            border-color: rgba(255, 255, 255, 0.3);
+            mix-blend-mode: difference;
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            line-height: 1.3;
           }
 
           .tile-guestbook {
-            background: rgba(255, 255, 255, 0.07);
-            border: 1px solid rgba(255, 255, 255, 0.21);
-            color: #b8b8b8;
-            font-size: 13px;
-            font-weight: 700;
-          }
-
-          .tile-guestbook:hover {
-            background: rgba(255, 255, 255, 0.05);
-            border-color: rgba(204, 204, 204, 0.59);
+            background: #070707;
           }
 
           .tile-directory {
-            background: #1c1c1c;
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            color: #ffffff;
-            font-size: 11px;
-            letter-spacing: 2px;
-          }
-
-          .tile-directory:hover {
-            background: #2a2a2a;
-            color: #fff;
-            border-color: rgba(255, 255, 255, 0.5);
+            grid-column: 1 / -1;
+            aspect-ratio: auto !important;
+            min-height: 76px;
+            background: #0d0d0d;
           }
 
           footer.bottom-strip {
-            height: 53px;
+            height: 36px;
+            min-height: 36px;
           }
 
           footer.bottom-strip .bottom-copyright {
@@ -295,9 +364,9 @@ class NavigationMenu extends HTMLElement {
           }
 
           footer.bottom-strip a.bottom-directory-link {
-            font-size: 12px;
+            font-size: 11px;
             letter-spacing: 1.5px;
-            padding: 0 24px;
+            padding: 0 16px;
           }
 
           .mobile-guestbook, .mobile-bonus { display: none; }
@@ -309,7 +378,6 @@ class NavigationMenu extends HTMLElement {
 
         <div class="nav-group">
           <a href="/works.html" class="tile">works</a>
-          <a href="/writings.html" class="tile">writings</a>
         </div>
 
         <div class="nav-group">
@@ -325,7 +393,7 @@ class NavigationMenu extends HTMLElement {
         <div style="flex: 1;"></div>
         <div class="mobile-actions-right">
           <a href="/sitemap.html" class="sitemap-btn"><img src="../rip3.webp" alt="" class="sitemap-icon">sitemap</a>
-          <label for="menu-toggle" class="hamburger-btn">
+          <label for="menu-toggle" class="hamburger-btn" aria-label="Menu">
             <span class="hamburger-text-left">m</span>
             <div class="hamburger-icon"><span></span><span></span><span></span></div>
             <span class="hamburger-text-right">nu</span>
@@ -335,12 +403,21 @@ class NavigationMenu extends HTMLElement {
 
       <div class="mobile-nav-overlay">
         <nav class="mobile-primary-links">
-          <a href="/works.html" class="tile-main">works</a>
-          <a href="/writings.html" class="tile-main">writings</a>
-          <a href="/about.html" class="tile-main">about</a>
-          <a href="/contact.html" class="tile-main">contact</a>
-          <a href="https://annoise.atabook.org" target="_blank" class="tile-guestbook">✎ guestbook</a>
-          <a href="/directory.html" class="tile-directory">⟡ directory</a>
+          <a href="/works.html" class="tile-main" data-label="works">
+            <span class="tile-label">works</span>
+          </a>
+          <a href="/about.html" class="tile-main" data-label="about">
+            <span class="tile-label">about</span>
+          </a>
+          <a href="/contact.html" class="tile-main" data-label="contact">
+            <span class="tile-label">contact</span>
+          </a>
+          <a href="https://annoise.atabook.org" target="_blank" class="tile-guestbook" data-label="guestbook">
+            <span class="tile-label">guestbook</span>
+          </a>
+          <a href="/directory.html" class="tile-directory" data-label="web directory">
+            <span class="tile-label">web directory</span>
+          </a>
         </nav>
       </div>
 
@@ -350,15 +427,62 @@ class NavigationMenu extends HTMLElement {
       </footer>
     `;
 
+    const scrambleChars = "+#x*:./\\";
+    const scrambleText = (element, targetText) => {
+      if (!element) return;
+      clearInterval(element._scrambleTimer);
+      let frame = 0;
+      const totalFrames = 3;
+
+      element._scrambleTimer = setInterval(() => {
+        if (frame >= totalFrames) {
+          clearInterval(element._scrambleTimer);
+          element.textContent = targetText;
+          return;
+        }
+        element.textContent = targetText
+          .split("")
+          .map(char => (char === " " ? " " : scrambleChars[Math.floor(Math.random() * scrambleChars.length)]))
+          .join("");
+        frame++;
+      }, 35);
+    };
+
     const checkbox = this.querySelector('#menu-toggle');
+    if (checkbox) {
+      checkbox.addEventListener('change', () => {
+        document.body.style.overflow = checkbox.checked ? 'hidden' : '';
+        if (checkbox.checked) {
+          this.querySelectorAll('.mobile-primary-links a').forEach(tile => {
+            tile.classList.remove('is-pressed');
+            const label = tile.querySelector('.tile-label');
+            if (label) scrambleText(label, tile.dataset.label);
+          });
+        }
+      });
+    }
+
+    this.querySelectorAll('.mobile-primary-links a').forEach(tile => {
+      const label = tile.querySelector('.tile-label');
+      tile.addEventListener('mouseenter', () => scrambleText(label, tile.dataset.label));
+      tile.addEventListener('touchstart', () => {
+        tile.classList.add('is-pressed');
+        scrambleText(label, tile.dataset.label);
+      }, { passive: true });
+    });
+
     this.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => { if (checkbox) checkbox.checked = false; });
+      link.addEventListener('click', () => {
+        if (checkbox) {
+          checkbox.checked = false;
+          document.body.style.overflow = '';
+        }
+      });
     });
 
     const bottomStrip = this.querySelector('.bottom-strip');
     if (bottomStrip && document.body) {
       document.body.appendChild(bottomStrip);
-
 
       const scrollThreshold = 250;
 
