@@ -69,7 +69,7 @@
       display: inline-flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       position: relative;
       overflow: hidden;
       border-right: 1px solid #222;
@@ -97,23 +97,28 @@
       transform: translateY(0);
     }
 
-    .filter-links .label,
-    .filter-links .count {
+    .filter-links .label {
       position: relative;
       z-index: 2;
       color: #fff;
       mix-blend-mode: difference;
       white-space: nowrap;
-    }
-
-    .filter-links .label {
       display: inline-block;
     }
 
     .filter-links .count {
-      font-size: 10px;
+      position: relative;
+      z-index: 2;
+      font-size: 11px;
       font-weight: 400;
-      opacity: 0.7;
+      color: #555;
+      white-space: nowrap;
+      transition: color 0.16s ease;
+    }
+
+    .filter-links a:hover .count,
+    .filter-links a.active-filter .count {
+      color: #777;
     }
 
     .filter-links a.empty-cat {
@@ -254,7 +259,7 @@
       display: inline-flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       position: relative;
       overflow: hidden;
       border-right: 1px solid #222;
@@ -282,23 +287,28 @@
       transform: translateY(0);
     }
 
-    .writings-filters .label,
-    .writings-filters .w-count {
+    .writings-filters .label {
       position: relative;
       z-index: 2;
       color: #fff;
       mix-blend-mode: difference;
       white-space: nowrap;
-    }
-
-    .writings-filters .label {
       display: inline-block;
     }
 
     .writings-filters .w-count {
-      font-size: 10px;
+      position: relative;
+      z-index: 2;
+      font-size: 11px;
       font-weight: 400;
-      opacity: 0.7;
+      color: #555;
+      white-space: nowrap;
+      transition: color 0.16s ease;
+    }
+
+    .writings-filters a:hover .w-count,
+    .writings-filters a.active-filter .w-count {
+      color: #777;
     }
 
     .writings-filters a.empty-cat {
@@ -785,7 +795,7 @@
       
       const countSpan = link.querySelector('.count');
       if (countSpan) {
-        countSpan.textContent = String(count).padStart(2, '0');
+        countSpan.textContent = `(${count})`;
       }
       if (count === 0) {
         link.classList.add('empty-cat');
@@ -822,7 +832,7 @@
 
       const countSpan = link.querySelector('.w-count');
       if (countSpan) {
-        countSpan.textContent = String(count).padStart(2, '0');
+        countSpan.textContent = `(${count})`;
       }
       if (count === 0) {
         link.classList.add('empty-cat');
