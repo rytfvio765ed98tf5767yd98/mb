@@ -48,39 +48,90 @@
       margin: 24px auto 12px;
       padding: 0;
       box-sizing: border-box;
-      overflow: hidden;
     }
 
-    .section-heading h1 {
+    .film-word-strip {
+      display: flex;
+      align-items: stretch;
+      gap: 10px;
+      width: 100%;
+      margin: 0;
+    }
+
+    .film-word-frame {
+      position: relative;
+      background-color: #000;
+      border: 1px solid #222;
+      padding: 24px 14px 22px;
+      box-sizing: border-box;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      min-width: 0;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .film-word-frame::before,
+    .film-word-frame::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 8px;
+      background-image: repeating-linear-gradient(
+        to right,
+        #1a1a1a 0px,
+        #1a1a1a 18px,
+        #000 18px,
+        #000 32px
+      );
+      pointer-events: none;
+    }
+
+    .film-word-frame::before {
+      top: 2px;
+      border-bottom: 1px solid #161616;
+    }
+
+    .film-word-frame::after {
+      bottom: 2px;
+      border-top: 1px solid #161616;
+    }
+
+    .film-word-frame span {
       display: inline-block;
       margin: 0;
       padding: 0;
       font-weight: 400;
       text-transform: lowercase;
-      font-size: 48px;
-      line-height: 0.92;
-      letter-spacing: -0.04em;
+      font-size: 56px;
+      line-height: 0.96;
+      letter-spacing: -0.02em;
       color: #c8c8c8;
       white-space: nowrap;
+      transform-origin: left center;
       filter: url(#poster-font-grain);
-      user-select: none;
     }
 
     .writings-bar .section-heading--subtle {
       width: 100%;
-      margin: 0 0 12px;
-      overflow: visible;
+      margin: 0 0 14px;
+      overflow: hidden;
+      box-sizing: border-box;
+      text-align: center;
     }
 
     .writings-bar .section-heading--subtle h2 {
       display: inline-block;
-      margin: 0;
+      margin: 0 auto;
       padding: 0;
+      box-sizing: border-box;
       font-weight: 400;
       text-transform: lowercase;
-      font-size: clamp(1.35rem, 2.3vw, 1.85rem);
+      font-size: clamp(1.85rem, 3.6vw, 2.9rem);
       line-height: 1.05;
-      letter-spacing: -0.02em;
+      letter-spacing: 0.35em;
       color: #b5b5b5;
       white-space: nowrap;
       filter: url(#writings-grain);
@@ -258,7 +309,7 @@
 
     .writings-section {
       width: 100%;
-      margin-top: 40px;
+      margin-top: px;
     }
 
     .writings-bar {
@@ -423,6 +474,30 @@
         width: 95%;
         margin: 16px auto 10px;
       }
+      .film-word-strip {
+        gap: 6px;
+      }
+      .film-word-frame {
+        padding: 18px 10px 16px;
+      }
+      .film-word-frame::before,
+      .film-word-frame::after {
+        height: 6px;
+        background-image: repeating-linear-gradient(
+          to right,
+          #1a1a1a 0px,
+          #1a1a1a 14px,
+          #000 14px,
+          #000 24px
+        );
+      }
+      .film-word-frame span {
+        font-size: 36px;
+      }
+      .writings-bar .section-heading--subtle h2 {
+        font-size: 1.55rem;
+        letter-spacing: 0.25em;
+      }
       .filter-links,
       .writings-filters {
         width: 95%;
@@ -510,8 +585,10 @@
 </div>
 
 <header class="section-heading">
-  <h1>visual works</h1>
-  <br>
+  <h1 class="film-word-strip">
+    <span class="film-word-frame"><span>visual</span></span>
+    <span class="film-word-frame"><span>works</span></span>
+  </h1>
 </header>
 
 <div class="filter-links" id="filter-bar">
@@ -611,7 +688,7 @@
   <div class="writings-bar">
     <div class="section-heading--subtle">
       <h2>writings</h2>
-      <br><br>
+      <BR><BR>
     </div>
     <nav class="writings-filters" id="writings-filter-bar">
       <a href="#writings-all" class="active-filter" data-filter="all" data-label="all">
@@ -697,19 +774,72 @@
   const richChars = ["+", "#", "x", "*", "+", "''", ":", ",", ".", " ", " "];
   const scrambleChars = "+#x*:./\\";
 
-  function fitHeadingsToWidth() {
-    document.querySelectorAll('.section-heading').forEach(box => {
-      const heading = box.querySelector('h1');
+  function fitFilmStripTypography() {
+    document.querySelectorAll('.film-word-strip').forEach(strip => {
+      const frames = Array.from(strip.querySelectorAll('.film-word-frame'));
+      if (!frames.length) return;
+
+      const stripStyle = getComputedStyle(strip);
+      const gap = parseFloat(stripStyle.columnGap || stripStyle.gap) || 0;
+      const totalWidth = strip.clientWidth;
+      if (totalWidth <= 0) return;
+
+      const measures = frames.map(frame => {
+        const span = frame.querySelector('span');
+        if (!span) return null;
+        frame.style.flex = '0 0 auto';
+        span.style.transform = 'scaleX(1)';
+        const textWidth = span.getBoundingClientRect().width;
+        const fStyle = getComputedStyle(frame);
+        const padX = (parseFloat(fStyle.paddingLeft) || 0) + (parseFloat(fStyle.paddingRight) || 0) +
+                     (parseFloat(fStyle.borderLeftWidth) || 0) + (parseFloat(fStyle.borderRightWidth) || 0);
+        return { frame, span, textWidth, padX };
+      }).filter(Boolean);
+
+      const totalChrome = gap * Math.max(0, measures.length - 1) +
+        measures.reduce((sum, m) => sum + m.padX, 0);
+      const totalTextWeight = measures.reduce((sum, m) => sum + Math.max(1, m.textWidth), 0);
+      const availableTextWidth = Math.max(40, totalWidth - totalChrome);
+
+      measures.forEach(m => {
+        const frameWidth = (Math.max(1, m.textWidth) / totalTextWeight) * availableTextWidth + m.padX;
+        m.frame.style.flex = `0 0 ${frameWidth}px`;
+        const innerWidth = Math.max(10, frameWidth - m.padX);
+        const scaleX = m.textWidth > 0 ? Math.min(3.5, Math.max(0.5, innerWidth / m.textWidth)) : 1;
+        m.span.style.transform = `scaleX(${scaleX})`;
+      });
+    });
+
+    document.querySelectorAll('.section-heading--subtle').forEach(box => {
+      const heading = box.querySelector('h2');
       if (!heading) return;
-      heading.style.transform = 'none';
-      heading.style.fontSize = '64px';
 
       const targetWidth = box.clientWidth;
-      const currentWidth = heading.getBoundingClientRect().width;
-      if (targetWidth > 0 && currentWidth > 0) {
-        const ratio = targetWidth / currentWidth;
-        heading.style.transformOrigin = 'left bottom';
-        heading.style.transform = `scaleX(${ratio})`;
+      const text = heading.textContent.trim();
+      const gapsCount = Math.max(1, text.length - 1);
+
+      const probe = document.createElement('span');
+      const hStyle = getComputedStyle(heading);
+      probe.textContent = text;
+      probe.style.position = 'fixed';
+      probe.style.visibility = 'hidden';
+      probe.style.pointerEvents = 'none';
+      probe.style.whiteSpace = 'nowrap';
+      probe.style.fontFamily = hStyle.fontFamily;
+      probe.style.fontSize = hStyle.fontSize;
+      probe.style.fontWeight = hStyle.fontWeight;
+      probe.style.textTransform = hStyle.textTransform;
+      probe.style.letterSpacing = '0px';
+      document.body.appendChild(probe);
+
+      const baseTextWidth = probe.getBoundingClientRect().width;
+      document.body.removeChild(probe);
+
+      if (targetWidth > 0 && baseTextWidth > 0) {
+        const extraSpace = Math.max(0, targetWidth - baseTextWidth);
+        const spacingPx = extraSpace / gapsCount;
+        heading.style.letterSpacing = `${spacingPx.toFixed(2)}px`;
+        heading.style.paddingRight = `${spacingPx.toFixed(2)}px`;
       }
     });
   }
@@ -881,9 +1011,9 @@
   }
 
   window.addEventListener('DOMContentLoaded', () => {
-    fitHeadingsToWidth();
+    fitFilmStripTypography();
     if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(fitHeadingsToWidth);
+      document.fonts.ready.then(fitFilmStripTypography);
     }
 
     const grid = document.getElementById("works-grid");
@@ -962,7 +1092,7 @@
     }
   });
 
-  window.addEventListener('resize', fitHeadingsToWidth);
+  window.addEventListener('resize', fitFilmStripTypography);
 
   window.addEventListener('hashchange', () => {
     const hash = window.location.hash.replace("#", "") || "all";
@@ -972,7 +1102,7 @@
   });
 
   window.addEventListener('load', () => {
-    fitHeadingsToWidth();
+    fitFilmStripTypography();
     hidePreloader();
   });
 </script>
