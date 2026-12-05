@@ -43,12 +43,38 @@ class NavigationMenu extends HTMLElement {
         .logo-island a { display: block; height: 111%; }
         .logo-island img { height: 100%; filter: grayscale(1) brightness(2); }
 
+        /* --- ZMODYFIKOWANE KAFELKI DESKTOPOWE --- */
         .tile {
-          flex: 1; display: flex; justify-content: center; align-items: center; color: white;
+          flex: 1; display: flex; justify-content: center; align-items: center; 
+          background-color: #000;
+          color: #fff;
           text-decoration: none; font-size: 1.3vh;
           letter-spacing: 2px; border-right: 1px solid rgba(255, 255, 255, 0.1);
-          position: relative; overflow: hidden; transition: color 0.3s;
+          position: relative; overflow: hidden;
           text-transform: uppercase;
+        }
+
+        /* Biała kurtyna zjeżdżająca z góry w dół */
+        .tile::before {
+          content: ''; 
+          position: absolute; 
+          inset: 0;
+          background: #fff;
+          transform: translateY(-102%);
+          transition: transform 0.16s steps(3);
+          z-index: 1;
+        }
+
+        .tile:hover::before { 
+          transform: translateY(0); 
+        }
+
+        /* Tekst i ikona z mix-blend-mode: difference */
+        .tile .tile-label,
+        .tile img.sitemap-icon {
+          position: relative;
+          z-index: 2;
+          mix-blend-mode: difference;
         }
 
         .tile img.sitemap-icon {
@@ -59,15 +85,6 @@ class NavigationMenu extends HTMLElement {
           vertical-align: middle;
           filter: grayscale(1) brightness(2);
         }
-
-        .tile::before {
-          content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 2px;
-          background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.9), transparent);
-          opacity: 0; transition: opacity 0.3s ease;
-        }
-
-        .tile:hover::before { opacity: 1; }
-        .tile:hover { color: #fff; }
 
         footer.bottom-strip {
           position: fixed !important;
@@ -377,13 +394,13 @@ class NavigationMenu extends HTMLElement {
         <div class="logo-island"><a href="/index.html"><img src="/images/logo/logo-mb.jpg" alt="mb"></a></div>
 
         <div class="nav-group">
-          <a href="/works.html" class="tile">works</a>
+          <a href="/works.html" class="tile" data-label="works"><span class="tile-label">works</span></a>
         </div>
 
         <div class="nav-group">
-          <a href="/about.html" class="tile">about</a>
-          <a href="/contact.html" class="tile">contact</a>
-          <a href="/sitemap.html" class="tile"><img src="../rip3.webp" alt="" class="sitemap-icon">sitemap</a>
+          <a href="/about.html" class="tile" data-label="about"><span class="tile-label">about</span></a>
+          <a href="/contact.html" class="tile" data-label="contact"><span class="tile-label">contact</span></a>
+          <a href="/sitemap.html" class="tile" data-label="sitemap"><img src="../rip3.webp" alt="" class="sitemap-icon"><span class="tile-label">sitemap</span></a>
         </div>
       </div>
 
@@ -462,7 +479,8 @@ class NavigationMenu extends HTMLElement {
       });
     }
 
-    this.querySelectorAll('.mobile-primary-links a').forEach(tile => {
+    // Podpięcie efektu scrambleText zarówno pod desktop (.wide-strip .tile), jak i mobile
+    this.querySelectorAll('.wide-strip .tile, .mobile-primary-links a').forEach(tile => {
       const label = tile.querySelector('.tile-label');
       tile.addEventListener('mouseenter', () => scrambleText(label, tile.dataset.label));
       tile.addEventListener('touchstart', () => {
