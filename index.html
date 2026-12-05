@@ -359,19 +359,23 @@ main {
   bottom: 20px; 
   right: 20px; 
   width: 250px; 
+  z-index: 2000; 
+  transition: right 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: visible;
+}
+
+.widget-body {
+  width: 100%;
   background: linear-gradient(to top, rgba(0, 0, 0, 0.96) 0%, rgba(0, 0, 0, 0.82) 100%); 
   border: 1px solid rgba(255, 255, 255, 0.1); 
   padding: 15px; 
-  z-index: 2000; 
+  box-sizing: border-box;
   box-shadow: 0 10px 30px rgba(0,0,0,0.5); 
-  backdrop-filter: blur(4px); 
-  opacity: 1;
-  transform: translateX(0);
-  transition:
-    right 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-    opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-  overflow: visible;
+  backdrop-filter: blur(4px);
+  -webkit-mask-repeat: repeat;
+  mask-repeat: repeat;
+  -webkit-mask-size: 96px 96px;
+  mask-size: 96px 96px;
 }
 
 #recent-writings-widget.desktop-closed {
@@ -379,8 +383,12 @@ main {
 }
 
 #recent-writings-widget.scroll-hidden {
+  pointer-events: none;
+}
+
+#recent-writings-widget.scroll-hidden .widget-body,
+#recent-writings-widget.scroll-hidden .activity-handle {
   opacity: 0;
-  transform: translateX(18px);
   pointer-events: none;
 }
 
@@ -629,35 +637,28 @@ main {
     right: -200px;            
     width: 200px;            
     margin: 0; 
-    background: rgba(0, 0, 0, 0.98); 
-    padding: 8px 10px;            
     z-index: 2000;                    
     box-sizing: border-box;
+    transition: right 0.3s cubic-bezier(0.16, 1, 0.3, 1); 
+  }
+
+  .widget-body {
+    background: rgba(0, 0, 0, 0.98);
+    padding: 8px 10px;
     border: 1px solid rgba(255, 255, 255, 0.25);
     border-right: none;
-    opacity: 1;
-    transform: translateX(0);
-    transition:
-      right 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-      opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-      transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: none;
   }
 
   #recent-writings-widget.active {
     right: 0;
   }
 
-  #recent-writings-widget.scroll-hidden {
-    opacity: 0;
-    transform: translateX(25px);
-    pointer-events: none;
-  }
-
   .activity-handle { 
     display: flex !important; 
     position: absolute;
     left: -25px;
-    top: -1px;
+    top: 0;
     height: 75%;            
     background: rgba(0, 0, 0, 0.98);
     border: 1px solid rgba(255, 255, 255, 0.25);
@@ -674,13 +675,16 @@ main {
     gap: 10px;
     border-radius: 0;
     box-sizing: border-box;
-    user-select: none;
+    -webkit-mask-repeat: repeat;
+    mask-repeat: repeat;
+    -webkit-mask-size: 96px 96px;
+    mask-size: 96px 96px;
     -webkit-tap-highlight-color: transparent;
   }
 
   .activity-handle span:first-child {
     transform: rotate(0deg); 
-    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: transform 0.3s ease;
   }
 
   #recent-writings-widget.active .activity-handle span:first-child {
@@ -818,24 +822,26 @@ main {
     <div id="dynamic-content-container" style="width: 100%; min-height: 0px;"></div>
 
     <div id="recent-writings-widget">
-      <button type="button" class="desktop-close-btn" id="desktop-close-btn" title="Close" aria-label="Close">×</button>
-
       <div class="activity-handle" id="activity-handle-btn">
         <span>◀</span>
         <span class="activity-handle-text">RECENT ACTIVITY&nbsp;</span>
       </div>
 
-      <div class="widget-status-container">
-        <ws-widget type="status" iid="24560"></ws-widget>
-      </div>
+      <div class="widget-body" id="widget-body">
+        <button type="button" class="desktop-close-btn" id="desktop-close-btn" title="Close" aria-label="Close">×</button>
 
-      <h4 style="display: flex; justify-content: space-between; align-items: center;">
-        Recent Activity
-        <a href="rss.xml" class="rss-button" title="RSS Feed">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a9 9 0 0 1 9 9"></path><path d="M4 4a16 16 0 0 1 16 16"></path><circle cx="5" cy="19" r="1"></circle></svg>
-        </a>
-      </h4>
-      <div id="widget-content"></div>
+        <div class="widget-status-container">
+          <ws-widget type="status" iid="24560"></ws-widget>
+        </div>
+
+        <h4 style="display: flex; justify-content: space-between; align-items: center;">
+          Recent Activity
+          <a href="rss.xml" class="rss-button" title="RSS Feed">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a9 9 0 0 1 9 9"></path><path d="M4 4a16 16 0 0 1 16 16"></path><circle cx="5" cy="19" r="1"></circle></svg>
+          </a>
+        </h4>
+        <div id="widget-content"></div>
+      </div>
     </div>
 
     <navigation-menu></navigation-menu>
@@ -1152,14 +1158,88 @@ main {
 
     function initScrollWidgetHide() {
       const widget = document.getElementById('recent-writings-widget');
+      const widgetBody = document.getElementById('widget-body');
       const handleBtn = document.getElementById('activity-handle-btn');
       const closeBtn = document.getElementById('desktop-close-btn');
-      if (!widget) return;
+      if (!widget || !widgetBody) return;
+
+      const maskTargets = [widgetBody, handleBtn].filter(Boolean);
 
       if (closeBtn) {
         closeBtn.addEventListener('click', () => {
           widget.classList.add('desktop-closed');
         });
+      }
+
+      const maskCanvas = document.createElement('canvas');
+      const size = 96;
+      maskCanvas.width = size;
+      maskCanvas.height = size;
+      const maskCtx = maskCanvas.getContext('2d');
+
+      const totalPixels = size * size;
+      const thresholds = new Float32Array(totalPixels);
+      for (let i = 0; i < totalPixels; i++) {
+        thresholds[i] = Math.random();
+      }
+
+      function applyCrumbleMask(density) {
+        if (density >= 1) {
+          maskTargets.forEach(el => {
+            el.style.webkitMaskImage = 'none';
+            el.style.maskImage = 'none';
+          });
+          return;
+        }
+        const imgData = maskCtx.createImageData(size, size);
+        const data = imgData.data;
+
+        for (let i = 0; i < totalPixels; i++) {
+          const jittered = thresholds[i] + (Math.random() - 0.5) * 0.14;
+          const visible = jittered < density;
+          const idx = i * 4;
+          data[idx + 3] = visible ? (185 + Math.random() * 70) : 0;
+        }
+        maskCtx.putImageData(imgData, 0, 0);
+        const url = `url(${maskCanvas.toDataURL()})`;
+        maskTargets.forEach(el => {
+          el.style.webkitMaskImage = url;
+          el.style.maskImage = url;
+        });
+      }
+
+      let lastScrollTop = 0;
+      const scrollThreshold = 30;
+      let crumbleTimer = null;
+      let isHiddenState = false;
+
+      function animateCrumble(show) {
+        clearInterval(crumbleTimer);
+        let step = 0;
+        const totalSteps = 8;
+
+        if (show) {
+          widget.classList.remove('scroll-hidden');
+        } else {
+          widget.classList.remove('active');
+        }
+
+        crumbleTimer = setInterval(() => {
+          step++;
+          const progress = step / totalSteps;
+          const density = show ? progress : (1 - progress);
+          applyCrumbleMask(Math.max(0, Math.min(1, density)));
+
+          if (step >= totalSteps) {
+            clearInterval(crumbleTimer);
+            crumbleTimer = null;
+            if (!show) {
+              widget.classList.add('scroll-hidden');
+            } else {
+              applyCrumbleMask(1);
+            }
+          }
+        }, 38);
       }
 
       if (handleBtn) {
@@ -1168,33 +1248,27 @@ main {
         });
       }
 
-      let lastScrollTop = 0;
-      const scrollThreshold = 30;
-      let isScrollHidden = false;
-
       window.addEventListener('scroll', function() {
         const currentScrollTop = window.pageYOffset || document.documentElement.scrollTop;
         const isNearBottom = (window.innerHeight + currentScrollTop) >= (document.documentElement.scrollHeight - 120);
 
         if (isNearBottom) {
-          if (!isScrollHidden) {
-            isScrollHidden = true;
-            widget.classList.remove('active');
-            widget.classList.add('scroll-hidden');
+          if (!isHiddenState) {
+            isHiddenState = true;
+            animateCrumble(false);
           }
           return;
         }
 
         if (currentScrollTop > lastScrollTop && currentScrollTop > scrollThreshold) {
-          if (!isScrollHidden) {
-            isScrollHidden = true;
-            widget.classList.remove('active');
-            widget.classList.add('scroll-hidden');
+          if (!isHiddenState) {
+            isHiddenState = true;
+            animateCrumble(false);
           }
         } else if (currentScrollTop < lastScrollTop) {
-          if (isScrollHidden) {
-            isScrollHidden = false;
-            widget.classList.remove('scroll-hidden');
+          if (isHiddenState) {
+            isHiddenState = false;
+            animateCrumble(true);
           }
         }
 
