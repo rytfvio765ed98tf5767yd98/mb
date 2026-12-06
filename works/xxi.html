@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>xxi wiek | maja braumberger</title>
+  <link rel="icon" href="../favicon.png" type="image/png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <script src="../navigation.js" defer></script>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap');
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scrollbar-gutter: stable;
+      overflow-y: scroll;
+      background-color: #080808;
+    }
+
+    body {
+      margin: 0;
+      padding: 6vh 0 56px;
+      background-color: #000000;
+      color: #a0a0a0;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.85rem;
+      letter-spacing: 0.04em;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow-x: hidden;
+    }
+
+    #preloader {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: #000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      transition: opacity 1s ease, visibility 1s ease;
+    }
+
+    #preloader.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    #preloader-logo {
+      width: 140px;
+      opacity: 1;
+      animation: fadeIn 0.35s ease forwards;
+    }
+
+    .loader-container {
+      width: 90vw;
+      max-width: 600px;
+      height: 2px;
+      background-color: rgba(255, 255, 255, 0.1);
+      margin-top: 40px;
+      position: relative;
+    }
+
+    .loader-bar {
+      width: 0%;
+      height: 2px;
+      background-color: #fff;
+      transition: width 0.4s ease-out;
+    }
+
+    .loading-text {
+      margin-top: 15px;
+      font-size: 10px;
+      letter-spacing: 4px;
+      color: #444;
+      text-transform: uppercase;
+    }
+
+    .blink {
+      animation: blinker 1.5s linear infinite;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes blinker {
+      50% { opacity: 0; }
+    }
+
+    .exhibition-wrapper {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .diptych-stage {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      max-height: 76vh;
+      padding: 0;
+      background-color: #050505;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .stage-slot {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .diptych-stage:not(.single-mode) .stage-slot {
+      aspect-ratio: 25 / 9;
+      height: auto;
+      max-height: 100%;
+    }
+
+    .diptych-stage:not(.single-mode) .stage-slot.is-square {
+      flex: 0 0 36%;
+      aspect-ratio: 1 / 1;
+    }
+
+    .diptych-stage:not(.single-mode) .stage-slot.is-wide {
+      flex: 0 0 64%;
+      aspect-ratio: 16 / 9;
+    }
+
+    .diptych-stage.single-mode .stage-slot.is-single {
+      flex: 0 0 100%;
+      width: 100%;
+      height: 100%;
+    }
+
+    .stage-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(1) contrast(1.16);
+      display: block;
+      will-change: transform, opacity, filter;
+    }
+
+    .diptych-stage.single-mode .stage-slot img {
+      object-fit: contain;
+    }
+
+    .stage-slot::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+      background-size: 140px 140px;
+      mix-blend-mode: overlay;
+    }
+
+    @keyframes flashSlideNext {
+      0% {
+        opacity: 0.82;
+        transform: translate3d(18px, 0, 0);
+        filter: grayscale(1) blur(1.4px) brightness(1.26) contrast(1.2);
+      }
+      55% {
+        opacity: 0.96;
+        transform: translate3d(4px, 0, 0);
+        filter: grayscale(1) blur(0.5px) brightness(1.09) contrast(1.17);
+      }
+      100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+        filter: grayscale(1) blur(0px) brightness(1) contrast(1.16);
+      }
+    }
+
+    @keyframes flashSlidePrev {
+      0% {
+        opacity: 0.82;
+        transform: translate3d(-18px, 0, 0);
+        filter: grayscale(1) blur(1.4px) brightness(1.26) contrast(1.2);
+      }
+      55% {
+        opacity: 0.96;
+        transform: translate3d(-4px, 0, 0);
+        filter: grayscale(1) blur(0.5px) brightness(1.09) contrast(1.17);
+      }
+      100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+        filter: grayscale(1) blur(0px) brightness(1) contrast(1.16);
+      }
+    }
+
+    @keyframes grainBurst {
+      0% {
+        opacity: 0.65;
+        background-position: 0 0;
+      }
+      33% {
+        opacity: 0.42;
+        background-position: -35px 22px;
+      }
+      66% {
+        opacity: 0.2;
+        background-position: 18px -28px;
+      }
+      100% {
+        opacity: 0;
+        background-position: 0 0;
+      }
+    }
+
+    .stage-slot.slide-next img {
+      animation: flashSlideNext 0.14s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .stage-slot.slide-prev img {
+      animation: flashSlidePrev 0.14s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .stage-slot.slide-next::after,
+    .stage-slot.slide-prev::after {
+      animation: grainBurst 0.14s steps(3) forwards;
+    }
+
+    .filmstrip-bar {
+      width: 100%;
+      background-color: #080808;
+      padding: 18px 16px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .nav-arrow {
+      background: none;
+      border: none;
+      padding: 8px 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+      opacity: 0.55;
+      flex-shrink: 0;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .nav-arrow img {
+      width: clamp(22px, 2.4vw, 30px);
+      height: auto;
+      display: block;
+      filter: invert(1);
+    }
+
+    .nav-arrow:hover {
+      opacity: 1;
+    }
+
+    .nav-arrow.prev {
+      transform: scaleX(-1);
+    }
+
+    .nav-arrow.prev:hover {
+      transform: scaleX(-1) translateX(4px);
+    }
+
+    .nav-arrow.next:hover {
+      transform: translateX(4px);
+    }
+
+    .thumb-strip {
+      margin: 0;
+      padding: 2px;
+      list-style: none;
+      display: flex;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      align-items: stretch;
+      gap: 6px;
+      background-color: #000;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scroll-behavior: smooth;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(26, 26, 26, 0.62) #000000;
+      max-width: calc(100% - 104px);
+    }
+
+    .thumb-strip::-webkit-scrollbar {
+      height: 2px;
+    }
+
+    .thumb-strip::-webkit-scrollbar-track {
+      background: #000000;
+    }
+
+    .thumb-strip::-webkit-scrollbar-thumb {
+      background-color: rgb(30, 30, 30);
+      border-radius: 1px;
+      border: 1px solid #0a0a0a;
+      transition: background-color 0.3s ease;
+    }
+
+    .thumb-strip::-webkit-scrollbar-thumb:hover {
+      background-color: #1e1e1e;
+    }
+
+    .thumb-pair {
+      position: relative;
+      background-color: #000;
+      border-left: 2px solid #111;
+      border-right: 2px solid #111;
+      padding: 15px 0;
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      cursor: pointer;
+      opacity: 0.48;
+      transition: background-color 0.35s ease, opacity 0.3s ease, border-color 0.35s ease;
+    }
+
+    .thumb-pair::before,
+    .thumb-pair::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 11px;
+      background-image: repeating-linear-gradient(
+        to right,
+        #111 0px,
+        #111 9px,
+        #000 9px,
+        #000 18px
+      );
+      z-index: 2;
+    }
+
+    .thumb-pair::before { top: 2px; }
+    .thumb-pair::after { bottom: 2px; }
+
+    .thumb-pair:hover {
+      background-color: #050505;
+      opacity: 0.85;
+    }
+
+    .thumb-pair.active {
+      opacity: 0.96;
+      background-color: #040404;
+      border-left-color: rgba(255, 255, 255, 0.14);
+      border-right-color: rgba(255, 255, 255, 0.14);
+    }
+
+    .film-meta-top,
+    .film-meta-bottom {
+      font-size: 7px;
+      color: #6f6f6f;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      display: flex;
+      justify-content: space-between;
+      padding: 2.5px 5px;
+      user-select: none;
+      background-color: #040404;
+      transition: color 0.3s ease;
+    }
+
+    .film-meta-top {
+      border-bottom: 1px solid #161616;
+      margin-bottom: 3px;
+    }
+
+    .film-meta-bottom {
+      font-size: 6px;
+      color: #424242;
+      letter-spacing: 0.6px;
+      border-top: 1px solid #161616;
+      margin-top: 3px;
+      padding: 2px 5px;
+    }
+
+    .thumb-pair.active .film-meta-top {
+      color: #969696;
+    }
+
+    .thumb-pair.active .film-meta-bottom {
+      color: #545454;
+    }
+
+    .thumb-frame-inner {
+      width: 104px;
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      background-color: #000;
+      overflow: hidden;
+    }
+
+    .thumb-frame-inner img {
+      height: 100%;
+      width: 100%;
+      object-fit: cover;
+      filter: grayscale(1) contrast(1.15);
+      display: block;
+      transition: filter 0.35s ease;
+    }
+
+    .thumb-pair:hover .thumb-frame-inner img,
+    .thumb-pair.active .thumb-frame-inner img {
+      filter: grayscale(1) contrast(1.18);
+    }
+
+    .info-section {
+      width: 100%;
+      padding: 40px 32px 24px;
+      margin-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      background-color: #050505;
+      color: #f0f0ee;
+    }
+
+    .info-inner {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(260px, 320px) 1fr;
+      gap: 24px 64px;
+      align-items: start;
+    }
+
+    .project-meta {
+      width: 272px;
+      margin: 0 0 0 87px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .project-meta-main {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .project-title {
+      margin: 0;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 42px;
+      font-weight: 800;
+      line-height: 0.96;
+      letter-spacing: -0.03em;
+      text-transform: lowercase;
+      color: #ffffff;
+      display: inline-block;
+      position: relative;
+      padding-right: 14px;
+    }
+
+    .title-asterisk {
+      position: relative;
+      top: -0.68em;
+      margin-left: 2px;
+      font-size: 0.42em;
+      line-height: 1;
+      color: #777777;
+      font-weight: 700;
+    }
+
+    .project-date {
+      margin-top: 10px;
+      font-size: 15px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #777;
+    }
+
+    .lang-switch {
+      margin-top: 18px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .lang-btn {
+      background: none;
+      border: none;
+      padding: 2px 0;
+      font-family: inherit;
+      font-size: inherit;
+      letter-spacing: inherit;
+      text-transform: inherit;
+      color: #5c5c5c;
+      cursor: pointer;
+      transition: color 0.2s ease;
+    }
+
+    .lang-btn:hover,
+    .lang-btn.active {
+      color: #ffffff;
+    }
+
+    .lang-divider {
+      color: #333;
+      user-select: none;
+    }
+
+    .project-note {
+      margin: 200px 0 0;
+      font-size: 11px;
+      line-height: 1.7;
+      color: #777777;
+      max-width: 34ch;
+    }
+
+    .project-body {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-width: 68ch;
+    }
+
+    .project-text {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.75;
+      color: #dedede;
+    }
+
+    .other-works-section {
+      width: 100%;
+      padding: 44px 32px 24px;
+      background-color: #050505;
+    }
+
+    .other-works-inner {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    .other-works-heading {
+      margin: 0 0 24px 0;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #ffffff;
+      font-weight: 500;
+    }
+
+    .other-works-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 18px 28px;
+    }
+
+    .other-work-item a {
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 6px;
+      transition: background-color 0.25s ease;
+    }
+
+    .other-work-item a:hover {
+      background-color: rgba(255, 255, 255, 0.03);
+    }
+
+    .other-work-thumb-wrap {
+      width: 54px;
+      height: 54px;
+      min-width: 54px;
+      background-color: #0e0e0e;
+      border: 1px solid #222;
+      overflow: hidden;
+      transition: border-color 0.3s ease;
+    }
+
+    .other-work-item a:hover .other-work-thumb-wrap {
+      border-color: #777;
+    }
+
+    .other-work-thumb {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(1) contrast(1.1);
+      display: block;
+      transition: filter 0.35s ease;
+    }
+
+    .other-work-item a:hover .other-work-thumb {
+      filter: grayscale(0.2) contrast(1.12);
+    }
+
+    .other-work-info {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .other-work-meta {
+      font-size: 9px;
+      color: #777;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .other-work-title {
+      margin: 0;
+      font-size: 12px;
+      color: #e4e4e4;
+      font-weight: 500;
+      line-height: 1.4;
+      transition: color 0.25s ease;
+    }
+
+    .other-work-item a:hover .other-work-title {
+      color: #ffffff;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .back-nav {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      margin: 44px 0 8px 0;
+    }
+
+    .back-btn {
+      display: inline-block;
+      text-decoration: none;
+      color: #ddd;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      border: 1px solid #2b2b2b;
+      padding: 12px 28px;
+      transition: 0.3s;
+      background: #0d0d0d;
+    }
+
+    .back-btn:hover {
+      color: #fff;
+      border-color: #777;
+      background: #161616;
+    }
+
+    @media (max-width: 900px) {
+      body {
+        padding-top: 70px;
+      }
+
+      .filmstrip-bar {
+        padding: 14px 8px 10px;
+        gap: 8px;
+      }
+
+      .nav-arrow {
+        padding: 6px;
+      }
+
+      .nav-arrow img {
+        width: 20px;
+      }
+
+      .thumb-strip {
+        max-width: calc(100% - 72px);
+        gap: 5px;
+      }
+
+      .thumb-frame-inner {
+        height: 44px;
+      }
+
+      .film-meta-top {
+        font-size: 6px;
+        letter-spacing: 0.8px;
+        padding: 2px 4px;
+      }
+
+      .film-meta-bottom {
+        font-size: 5.5px;
+        letter-spacing: 0.4px;
+        padding: 2px 4px;
+      }
+
+      .info-section {
+        padding: 24px 16px 12px;
+      }
+
+      .info-inner {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+
+      .project-meta {
+        width: 100%;
+        margin: 0;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(132px, 168px);
+        gap: 14px;
+        align-items: start;
+      }
+
+      .project-title {
+        font-size: 34px;
+      }
+
+      .project-date {
+        font-size: 12px;
+        margin-top: 8px;
+      }
+
+      .lang-switch {
+        margin-top: 12px;
+      }
+
+      .project-note {
+        margin: 0;
+        width: 100%;
+        aspect-ratio: 1 / 1;
+        max-width: none;
+        padding: 10px;
+        background-color: #080808;
+        font-size: 10px;
+        line-height: 1.45;
+        overflow: hidden;
+        display: flex;
+        align-items: flex-start;
+      }
+
+      .other-works-section {
+        padding: 32px 16px 20px;
+      }
+
+      .other-works-list {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .back-nav {
+        margin: 32px 0 8px 0;
+      }
+    }
+
+    ::-webkit-scrollbar { width: 10px; }
+    ::-webkit-scrollbar-track { background: #080808; }
+    ::-webkit-scrollbar-thumb { background-color: #242424; border: 2px solid #080808; }
+  </style>
+</head>
+<body>
+
+  <div id="preloader">
+    <div style="display: flex; flex-direction: column; align-items: center;">
+      <img src="../images/logo/logo-mb.jpg" alt="Logo" id="preloader-logo">
+      <div class="loader-container">
+        <div id="bar" class="loader-bar"></div>
+      </div>
+      <div class="loading-text blink">Loading</div>
+    </div>
+  </div>
+
+  <main class="exhibition-wrapper">
+    <section class="diptych-stage" id="diptychStage">
+      <div class="stage-slot is-square" id="slotLeft">
+        <img id="imgLeft" src="../images/projects/xxi/3.webp" alt="xxi wiek 03" />
+      </div>
+      <div class="stage-slot is-wide" id="slotRight">
+        <img id="imgRight" src="../images/projects/xxi/4.webp" alt="xxi wiek 04" />
+      </div>
+    </section>
+
+    <div class="filmstrip-bar">
+      <button type="button" class="nav-arrow prev" id="prevBtn" aria-label="previous">
+        <img src="../images/website/arrow.png" alt="previous" />
+      </button>
+      <ul class="thumb-strip" id="thumbStrip">
+        <li class="thumb-pair" data-pair="0">
+          <div class="film-meta-top"><span>1</span><span>2026</span></div>
+          <div class="thumb-frame-inner">
+            <img src="../images/projects/xxi/1.webp" alt="01" />
+          </div>
+          <div class="film-meta-bottom"><span>mb</span><span>digital</span></div>
+        </li>
+        <li class="thumb-pair" data-pair="1">
+          <div class="film-meta-top"><span>2</span><span>2026</span></div>
+          <div class="thumb-frame-inner">
+            <img src="../images/projects/xxi/2.webp" alt="02" />
+          </div>
+          <div class="film-meta-bottom"><span>mb</span><span>digital</span></div>
+        </li>
+        <li class="thumb-pair active" data-pair="2">
+          <div class="film-meta-top"><span>3</span><span>2026</span></div>
+          <div class="thumb-frame-inner">
+            <img src="../images/projects/xxi/3.webp" alt="03" />
+          </div>
+          <div class="film-meta-bottom"><span>mb</span><span>digital</span></div>
+        </li>
+        <li class="thumb-pair active" data-pair="3">
+          <div class="film-meta-top"><span>4</span><span>2026</span></div>
+          <div class="thumb-frame-inner">
+            <img src="../images/projects/xxi/4.webp" alt="04" />
+          </div>
+          <div class="film-meta-bottom"><span>mb</span><span>digital</span></div>
+        </li>
+        <li class="thumb-pair" data-pair="4">
+          <div class="film-meta-top"><span>5</span><span>2026</span></div>
+          <div class="thumb-frame-inner">
+            <img src="../images/projects/xxi/5.webp" alt="05" />
+          </div>
+          <div class="film-meta-bottom"><span>mb</span><span>digital</span></div>
+        </li>
+        <li class="thumb-pair" data-pair="5">
+          <div class="film-meta-top"><span>6</span><span>2026</span></div>
+          <div class="thumb-frame-inner">
+            <img src="../images/projects/xxi/6.webp" alt="06" />
+          </div>
+          <div class="film-meta-bottom"><span>mb</span><span>digital</span></div>
+        </li>
+        <li class="thumb-pair" data-pair="6">
+          <div class="film-meta-top"><span>7</span><span>2026</span></div>
+          <div class="thumb-frame-inner">
+            <img src="../images/projects/xxi/7.webp" alt="07" />
+          </div>
+          <div class="film-meta-bottom"><span>mb</span><span>digital</span></div>
+        </li>
+      </ul>
+      <button type="button" class="nav-arrow next" id="nextBtn" aria-label="next">
+        <img src="../images/website/arrow.png" alt="next" />
+      </button>
+    </div>
+  </main>
+
+  <section class="info-section">
+    <div class="info-inner">
+      <div class="project-meta">
+        <div class="project-meta-main">
+          <h1 class="project-title">xxi wiek<span class="title-asterisk" aria-hidden="true">*</span></h1>
+          <div class="project-date" id="projectDate">09 october 2026</div>
+          <div class="lang-switch" role="group" aria-label="Language switcher">
+            <button type="button" class="lang-btn active" data-lang="en">EN</button>
+            <span class="lang-divider">/</span>
+            <button type="button" class="lang-btn" data-lang="pl">PL</button>
+          </div>
+        </div>
+        <p style="background-color: #000000;" class="project-note" id="projectNote">
+* when translated from polish, it means “xxi century”, but the title is also a play on words (in polish, “wiek” i.a. refers to a person’s age).
+        </p>
+      </div>
+      <div class="project-body">
+        <p class="project-text" id="projectText">
+          On October 9, 2026, I turned 21. This is my gift to myself for the occasion.<br>
+          It is a representation of the inner conflicts of a young person in an era of ubiquitous rush, as well as a set of selected photographic keepsakes from recent years of a personal, artistic journey. I consider it a modest visual manifesto in defiance of the rather common phenomenon of starting and abandoning plenty of projects.<br>
+          I have no intention of crafting an elaborate treatise when photography is the subject of interest. It isn't intuitive to me. In exhibition spaces, in places where vast paragraphs stretch out, I would rather see another, often downright missing photograph - maybe it would help me reach the edge of some authors' thoughts, bind together the vision of certain exhibitions and projects where text functions more like a smokescreen in front of an unattained idea...
+          <br><br>
+          These are only (or even?) photos. Look at them.
+        </p>
+      </div>
+    </div>
+  </section>
+<br><br><br><br>
+  <section class="other-works-section" aria-label="Other works">
+    <div class="other-works-inner">
+      <h2 class="other-works-heading">other works</h2>
+      <div class="other-works-list" id="otherWorksList"></div>
+      <div class="back-nav">
+        <a href="../works.html" class="back-btn">← Back to Works</a>
+      </div>
+    </div>
+  </section>
+
+  <navigation-menu></navigation-menu>
+
+  <script>
+    const translations = {
+      en: {
+        date: '09 october 2026',
+        text: `On October 9, 2026, I turned 21. This is my gift to myself for the occasion.<br>
+It is a representation of the inner conflicts of a young person in an era of ubiquitous rush, as well as a set of selected photographic keepsakes from recent years of a personal, artistic journey. I consider it a modest visual manifesto in defiance of the rather common phenomenon of starting and abandoning plenty of projects.<br>
+I have no intention of crafting an elaborate treatise when photography is the subject of interest. It isn't intuitive to me. In exhibition spaces, in places where vast paragraphs stretch out, I would rather see another, often downright missing photograph - maybe it would help me reach the edge of some authors' thoughts, bind together the vision of certain exhibitions and projects where text functions more like a smokescreen in front of an unattained idea...
+<br><br>
+These are only (or even?) photos. Look at them.`,
+        note: `* when translated from polish, it means “xxi century”, but the title is also a play on words (in polish, “wiek” i.a. refers to a person’s age).`
+      },
+      pl: {
+        date: '09 października 2026',
+        text: `9 października 2026 roku skończyłam 21 lat. To mój upominek z tej okazji od siebie.<br>
+Jest to reprezentacja wewnętrznych konfliktów młodej osoby w dobie wszechobecnego pędu, a także zestaw wybranych fotograficznych pamiątek z ostatnich lat osobistej, artystycznej wędrówki. Uznaję to za skromny wizualny manifest na przekór dosyć popularnemu zjawisku rozpoczynania i porzucania mnóstwa projektów.<br>
+Nie mam zamiaru opracowywać elaboratu w chwili, gdy przedmiotem zainteresowania jest fotografia. Nie jest to dla mnie intuicyjne. W pomieszczeniach wystaw, w miejscach, gdzie ciągną się rozległe akapity, wolałabym zobaczyć kolejną, często wręcz brakującą fotografię - może ona pomogłaby mi trafić do brzegu myśli niektórych autorów, spoić wizję pewnych wystaw i projektów, gdzie tekst funkcjonuje bardziej jako zasłona dymna przed niedosięgniętym pomysłem...
+<br><br>
+To są tylko (aż?) zdjęcia. Popatrz na nie.`,
+        note: ``
+      }
+    };
+
+    const scrambleChars = "+#x*:./\\";
+    const langButtons = Array.from(document.querySelectorAll('.lang-btn'));
+    const projectDateEl = document.getElementById('projectDate');
+    const projectTextEl = document.getElementById('projectText');
+    const projectNoteEl = document.getElementById('projectNote');
+
+    function scramblePlainText(element, targetText) {
+      if (!element) return;
+      clearInterval(element._scrambleTimer);
+      let frame = 0;
+      const totalFrames = 4;
+
+      element._scrambleTimer = setInterval(() => {
+        if (frame >= totalFrames) {
+          clearInterval(element._scrambleTimer);
+          element.textContent = targetText;
+          return;
+        }
+        element.textContent = targetText
+          .split("")
+          .map(char => (char === " " ? " " : scrambleChars[Math.floor(Math.random() * scrambleChars.length)]))
+          .join("");
+        frame++;
+      }, 35);
+    }
+
+    function scrambleHtmlText(element, targetHtml) {
+      if (!element) return;
+      clearInterval(element._scrambleTimer);
+      let frame = 0;
+      const totalFrames = 4;
+      const segments = targetHtml.split(/(<br\s*\/?>)/gi);
+
+      element._scrambleTimer = setInterval(() => {
+        if (frame >= totalFrames) {
+          clearInterval(element._scrambleTimer);
+          element.innerHTML = targetHtml;
+          return;
+        }
+        element.innerHTML = segments
+          .map(seg => {
+            if (/^<br\s*\/?>$/i.test(seg)) return seg;
+            return seg
+              .split("")
+              .map(char => (char === " " || char === "\n" ? char : scrambleChars[Math.floor(Math.random() * scrambleChars.length)]))
+              .join("");
+          })
+          .join("");
+        frame++;
+      }, 35);
+    }
+
+    function setLanguage(lang, animate = true) {
+      const entry = translations[lang] || translations.en;
+      document.documentElement.lang = lang;
+
+      if (animate) {
+        scramblePlainText(projectDateEl, entry.date);
+        scrambleHtmlText(projectTextEl, entry.text);
+        scramblePlainText(projectNoteEl, entry.note);
+      } else {
+        clearInterval(projectDateEl._scrambleTimer);
+        clearInterval(projectTextEl._scrambleTimer);
+        clearInterval(projectNoteEl._scrambleTimer);
+        projectDateEl.textContent = entry.date;
+        projectTextEl.innerHTML = entry.text;
+        projectNoteEl.textContent = entry.note;
+      }
+
+      langButtons.forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.lang === lang);
+      });
+
+      try {
+        localStorage.setItem('xxi_lang', lang);
+      } catch (e) {}
+    }
+
+    langButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        setLanguage(btn.dataset.lang, true);
+      });
+    });
+
+    try {
+      const savedLang = localStorage.getItem('xxi_lang');
+      if (savedLang === 'pl' || savedLang === 'en') {
+        setLanguage(savedLang, false);
+      }
+    } catch (e) {}
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      const otherWorksList = document.getElementById('otherWorksList');
+      if (!otherWorksList) return;
+
+      try {
+        const response = await fetch('../works.html');
+        if (!response.ok) return;
+        const htmlText = await response.text();
+
+        const parser = new DOMParser();
+        const doc = parser.parseFromString(htmlText, 'text/html');
+        const workLinks = doc.querySelectorAll('#works-grid .work-link');
+
+        const currentFileName = window.location.pathname.split('/').pop() || 'xxi-wiek.html';
+        let itemsHtml = '';
+
+        workLinks.forEach(link => {
+          const href = link.getAttribute('href') || '';
+          if (href.includes(currentFileName)) return;
+
+          const category = link.dataset.category ? link.dataset.category.replace(/-/g, ' ').toUpperCase() : '';
+          const date = link.dataset.date || '';
+          const titleEl = link.querySelector('h3');
+          const title = titleEl ? titleEl.textContent : '';
+          const imgEl = link.querySelector('.work-media');
+          const imgSrc = imgEl ? imgEl.getAttribute('src') : '';
+
+          const adjustedImgSrc = imgSrc.startsWith('../') ? imgSrc : '../' + imgSrc;
+          const adjustedHref = href.startsWith('works/') ? href.replace('works/', '') : href;
+
+          itemsHtml += `
+            <div class="other-work-item">
+              <a href="${adjustedHref}">
+                <div class="other-work-thumb-wrap">
+                  <img src="${adjustedImgSrc}" alt="${title}" class="other-work-thumb" loading="lazy">
+                </div>
+                <div class="other-work-info">
+                  <div class="other-work-meta">${date} | ${category}</div>
+                  <h3 class="other-work-title">${title}</h3>
+                </div>
+              </a>
+            </div>
+          `;
+        });
+
+        otherWorksList.innerHTML = itemsHtml;
+      } catch (error) {
+        console.error('Nie udało się pobrać listy prac z works.html:', error);
+      }
+    });
+
+    const slides = [
+      {
+        left: { src: '../images/projects/xxi/1.webp', shape: 'is-single' },
+        right: null
+      },
+      {
+        left: { src: '../images/projects/xxi/2.webp', shape: 'is-single' },
+        right: null
+      },
+      {
+        left: { src: '../images/projects/xxi/3.webp', shape: 'is-square' },
+        right: { src: '../images/projects/xxi/4.webp', shape: 'is-wide' }
+      },
+      {
+        left: { src: '../images/projects/xxi/3.webp', shape: 'is-square' },
+        right: { src: '../images/projects/xxi/4.webp', shape: 'is-wide' }
+      },
+      {
+        left: { src: '../images/projects/xxi/5.webp', shape: 'is-single' },
+        right: null
+      },
+      {
+        left: { src: '../images/projects/xxi/6.webp', shape: 'is-single' },
+        right: null
+      },
+      {
+        left: { src: '../images/projects/xxi/7.webp', shape: 'is-single' },
+        right: null
+      }
+    ];
+
+    slides.forEach(slide => {
+      [slide.left, slide.right].forEach(item => {
+        if (item && item.src) {
+          const preloadImg = new Image();
+          preloadImg.src = item.src;
+        }
+      });
+    });
+
+    const stage = document.getElementById('diptychStage');
+    const slotLeft = document.getElementById('slotLeft');
+    const slotRight = document.getElementById('slotRight');
+    const imgLeft = document.getElementById('imgLeft');
+    const imgRight = document.getElementById('imgRight');
+    const thumbPairs = Array.from(document.querySelectorAll('.thumb-pair'));
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+
+    const bar = document.getElementById('bar');
+    const preloader = document.getElementById('preloader');
+    const allImages = Array.from(document.querySelectorAll('img')).filter(img => !img.closest('#preloader'));
+    const totalImages = allImages.length;
+    let loadedCount = 0;
+    let preloaderHidden = false;
+    let introStarted = false;
+
+    const targetStartPair = window.innerWidth <= 900 ? 6 : 2;
+    let currentPair = targetStartPair;
+    let introTimer = null;
+    let introStartDelayTimer = null;
+    let userInteracted = false;
+
+    function getActiveIndices(index) {
+      if (index === 2 || index === 3) {
+        return [2, 3];
+      }
+      return [index];
+    }
+
+    function selectPair(index, direction = 'next', autoScroll = true, animate = true) {
+      currentPair = (index + slides.length) % slides.length;
+      const slide = slides[currentPair];
+
+      slotLeft.className = `stage-slot ${slide.left.shape}`;
+      imgLeft.src = slide.left.src;
+
+      if (slide.right) {
+        stage.classList.remove('single-mode');
+        slotRight.style.display = 'flex';
+        slotRight.className = `stage-slot ${slide.right.shape}`;
+        imgRight.src = slide.right.src;
+      } else {
+        stage.classList.add('single-mode');
+        slotRight.style.display = 'none';
+        imgRight.src = '';
+      }
+
+      if (animate) {
+        void slotLeft.offsetWidth;
+        const animClass = direction === 'prev' ? 'slide-prev' : 'slide-next';
+        slotLeft.classList.add(animClass);
+        if (slide.right) {
+          slotRight.classList.add(animClass);
+        }
+      }
+
+      const activeIndices = getActiveIndices(currentPair);
+      thumbPairs.forEach((pair, idx) => {
+        pair.classList.toggle('active', activeIndices.includes(idx));
+      });
+
+      if (autoScroll) {
+        const scrollTarget = thumbPairs[currentPair];
+        scrollTarget.scrollIntoView({ block: 'nearest', inline: 'center', behavior: animate ? 'smooth' : 'auto' });
+      }
+    }
+
+    function stopIntroRoll() {
+      if (introStartDelayTimer) {
+        clearTimeout(introStartDelayTimer);
+        introStartDelayTimer = null;
+      }
+      if (introTimer) {
+        clearTimeout(introTimer);
+        introTimer = null;
+      }
+    }
+
+    function playIntroRoll() {
+      if (introStarted || userInteracted) return;
+      introStarted = true;
+
+      const totalSteps = slides.length * 2 + targetStartPair;
+      let step = 0;
+      const startIndex = (targetStartPair - totalSteps + slides.length * 10) % slides.length;
+
+      selectPair(startIndex, 'next', false, false);
+
+      function runStep() {
+        if (userInteracted || step >= totalSteps) {
+          selectPair(targetStartPair, 'next', true, true);
+          return;
+        }
+        step++;
+        const isLast = step === totalSteps;
+        selectPair(currentPair + 1, 'next', isLast, true);
+        const delay = isLast ? 0 : Math.round(38 + (step / totalSteps) * 12);
+        introTimer = setTimeout(runStep, delay);
+      }
+
+      introTimer = setTimeout(runStep, 38);
+    }
+
+    function scheduleIntroAfterFade() {
+      if (introStarted || userInteracted || introStartDelayTimer) return;
+      introStartDelayTimer = setTimeout(() => {
+        introStartDelayTimer = null;
+        playIntroRoll();
+      }, 180);
+    }
+
+    function hidePreloader() {
+      if (preloaderHidden) return;
+      preloaderHidden = true;
+      if (bar) bar.style.width = '100%';
+      if (preloader) preloader.classList.add('hidden');
+      scheduleIntroAfterFade();
+    }
+
+    function updateProgress() {
+      loadedCount++;
+      if (totalImages > 0) {
+        const percentage = Math.min(100, (loadedCount / totalImages) * 100);
+        if (bar) bar.style.width = percentage + '%';
+        if (loadedCount >= totalImages) {
+          clearTimeout(safetyTimeout);
+          setTimeout(hidePreloader, 450);
+        }
+      }
+    }
+
+    selectPair(targetStartPair, 'next', false, false);
+
+    const safetyTimeout = setTimeout(hidePreloader, 3000);
+
+    if (totalImages === 0) {
+      setTimeout(hidePreloader, 300);
+    } else {
+      allImages.forEach(img => {
+        if (img.complete) {
+          updateProgress();
+        } else {
+          img.addEventListener('load', updateProgress, { once: true });
+          img.addEventListener('error', updateProgress, { once: true });
+        }
+      });
+    }
+
+    window.addEventListener('load', () => {
+      clearTimeout(safetyTimeout);
+      setTimeout(hidePreloader, 300);
+    });
+
+    thumbPairs.forEach((pair, idx) => {
+      pair.addEventListener('click', () => {
+        userInteracted = true;
+        stopIntroRoll();
+        const dir = idx < currentPair ? 'prev' : 'next';
+        selectPair(idx, dir, false);
+      });
+    });
+
+    prevBtn.addEventListener('click', () => {
+      userInteracted = true;
+      stopIntroRoll();
+      const step = (currentPair === 3) ? 2 : 1;
+      selectPair(currentPair - step, 'prev');
+    });
+
+    nextBtn.addEventListener('click', () => {
+      userInteracted = true;
+      stopIntroRoll();
+      const step = (currentPair === 2) ? 2 : 1;
+      selectPair(currentPair + step, 'next');
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') {
+        userInteracted = true;
+        stopIntroRoll();
+        const step = (currentPair === 2) ? 2 : 1;
+        selectPair(currentPair + step, 'next');
+      } else if (e.key === 'ArrowLeft') {
+        userInteracted = true;
+        stopIntroRoll();
+        const step = (currentPair === 3) ? 2 : 1;
+        selectPair(currentPair - step, 'prev');
+      }
+    });
+  </script>
+</body>
+</html>
