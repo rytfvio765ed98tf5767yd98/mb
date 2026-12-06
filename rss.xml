@@ -6,6 +6,14 @@
     <description>a poke in the eye with a light beam</description>
     <language>en-us</language>
     <atom:link href="https://majabraumberger.com/rss.xml" rel="self" type="application/rss+xml" />
+    
+        <item>
+        <title>⧉ | xxi wiek</title>
+        <link>https://majabraumberger.com/works/xxi.html</link>
+        <description>my third conceptual project.</description>
+        <pubDate>Sun, 06 Dec 2026 16:00:00 +0200</pubDate>
+        <guid>https://majabraumberger.com/works/posters2.html</guid>
+    </item>
 
     <item>
         <title>⧉ | second batch of posters!</title>
