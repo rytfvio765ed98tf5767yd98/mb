@@ -15,6 +15,10 @@
   <style>
 @import url('https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap');
 
+:root {
+  --star-line-h: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='110' height='11' viewBox='0 0 110 11'%3E%3Cline x1='0' y1='5.5' x2='110' y2='5.5' stroke='%23888888' stroke-width='1'/%3E%3Cpath d='M55 0.5 Q55 5.5 60 5.5 Q55 5.5 55 10.5 Q55 5.5 50 5.5 Q55 5.5 55 0.5 Z' fill='%23cccccc'/%3E%3C/svg%3E");
+}
+
 body {
   font-family: 'Space Mono', monospace;
   font-size: 0.85rem;
@@ -55,25 +59,89 @@ body {
     .blog-layout {
       display: grid;
       grid-template-columns: 1fr 320px;
-      gap: 60px;
+      column-gap: 60px;
       align-items: start;
+      position: relative;
+    }
+
+    .project-header { 
+      grid-column: 1;
+      grid-row: 1;
+      margin: 0 0 50px 0; 
+      text-align: left; 
+      max-width: 750px;
+      width: 100%;
+      padding-bottom: 34px;
+      position: static;
+    }
+
+    .project-header::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: calc(100% - 5px);
+      height: 11px;
+      background-image: var(--star-line-h);
+      background-repeat: repeat-x;
+      background-position: left center;
+      pointer-events: none;
+    }
+
+    .header-row-wrapper {
+      grid-column: 1 / -1;
+      grid-row: 1;
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      column-gap: 60px;
+      align-items: end;
+      margin-bottom: 50px;
+      padding-bottom: 24px;
+      position: relative;
+    }
+
+    .header-row-wrapper::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 11px;
+      background-image: var(--star-line-h);
+      background-repeat: repeat-x;
+      background-position: left center;
+      pointer-events: none;
+    }
+
+    .header-row-wrapper .project-header {
+      margin: 0;
+      padding-bottom: 0;
+    }
+
+    .header-row-wrapper .project-header::after {
+      display: none;
+    }
+
+    .sidebar-heading-desktop {
+      grid-column: 2;
+      font-size: 16px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #fff;
+      margin: 0;
+      padding: 0;
+      line-height: 1.4;
     }
 
     .blog-main {
+      grid-column: 1;
+      grid-row: 2;
       display: flex;
       flex-direction: column;
       max-width: 750px;
       width: 100%;
     }
-
-    .project-header { 
-      margin: 0 0 50px 0; 
-      text-align: left; 
-      width: 100%;
-      border-bottom: 1px solid #2a2a2a;
-      padding-bottom: 30px;
-    }
-
+   
     .project-header-top {
       display: flex;
       justify-content: space-between;
@@ -94,20 +162,46 @@ body {
       padding: 6px 10px; 
       display: inline-block; 
     }
+
+    .project-date-line {
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      color: #888;
+      margin: 14px 0 18px 0;
+      text-transform: uppercase;
+    }
+
+    .project-header-boxes {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 28px;
+      align-items: start;
+      width: 100%;
+    }
+
+    .project-header-boxes--single {
+      grid-template-columns: 1fr;
+      max-width: 560px;
+    }
+
     .project-header h5 { 
       font-size: 13px; 
       font-weight: normal; 
-      color: #ccc; 
-      margin: 15px 0 0 0; 
-      line-height: 1.6; 
+      color: #d4d4d4; 
+      margin: 0; 
+      line-height: 1.7; 
     }
+
     .project-meta { 
-      font-size: 10px; 
-      letter-spacing: 1px; 
-      color: #888; 
-      margin-top: 20px; 
-      line-height: 1.8; 
+      font-size: 11px; 
+      letter-spacing: 0.8px; 
+      color: #8e8e8e; 
+      margin: 0; 
+      line-height: 1.7; 
       text-transform: uppercase; 
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
     }
     
     .project-meta .highlight { color: #fff; font-weight: bold; }
@@ -174,6 +268,7 @@ body {
 
     .back-nav { 
       grid-column: 1 / -1;
+      grid-row: 3;
       display: flex; 
       justify-content: center; 
       margin: 60px 0 20px 0; 
@@ -194,6 +289,8 @@ body {
     .back-btn:hover { color: #fff; border-color: #aaa; background: #222222; }
 
     .blog-sidebar {
+      grid-column: 2;
+      grid-row: 2;
       position: sticky;
       top: 14vh;
       background: transparent;
@@ -201,14 +298,28 @@ body {
       padding: 0;
     }
 
-    .sidebar-section h4 {
+    .sidebar-section h4.sidebar-heading-mobile {
+      display: none;
       font-size: 12px;
       letter-spacing: 2px;
       text-transform: uppercase;
       color: #fff;
       margin: 0 0 22px 0;
-      border-bottom: 1px solid #333;
-      padding-bottom: 12px;
+      padding-bottom: 16px;
+      position: relative;
+    }
+
+    .sidebar-section h4.sidebar-heading-mobile::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 11px;
+      background-image: var(--star-line-h);
+      background-repeat: repeat-x;
+      background-position: left center;
+      pointer-events: none;
     }
 
     .sidebar-list {
@@ -283,7 +394,15 @@ body {
       text-underline-offset: 3px;
     }
 
-    footer { width: 100%; text-align: center; font-size: 11px; color: #777; padding: 30px 0; background: #000000; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+    footer { 
+      width: 100%; 
+      text-align: center; 
+      font-size: 11px; 
+      color: #777; 
+      padding: 30px 0; 
+      background: #000000; 
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
 
     html, body { scrollbar-width: thin; scrollbar-color: #555 #141414; }
     ::-webkit-scrollbar { width: 10px; }
@@ -293,13 +412,37 @@ body {
     @media (max-width: 992px) {
       .blog-layout {
         grid-template-columns: 1fr;
-        gap: 40px;
+        row-gap: 40px;
       }
-      .blog-sidebar {
-        position: static;
+      .header-row-wrapper {
+        grid-template-columns: 1fr;
+        margin-bottom: 0;
+      }
+      .sidebar-heading-desktop {
+        display: none;
+      }
+      .sidebar-section h4.sidebar-heading-mobile {
+        display: block;
       }
       .blog-main {
+        grid-column: 1;
+        grid-row: 2;
         max-width: 100%;
+      }
+      .blog-sidebar {
+        grid-column: 1;
+        grid-row: 3;
+        position: static;
+      }
+      .back-nav {
+        grid-row: 4;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .project-header-boxes {
+        grid-template-columns: 1fr;
+        gap: 16px;
       }
     }
   </style>
@@ -319,20 +462,23 @@ body {
   <div class="content-wrapper">
     <div class="blog-layout">
 
-      <main class="blog-main">
+      <div class="header-row-wrapper">
         <header class="project-header">
           <div class="project-header-top">
             <h1>second batch of posters!</h1>
-            
-     
-            
           </div>
           
-          <br>26.10.2026 | GRAPHIC ART<br><br>
-          
-          <h5>I'm slowly getting used to the graphics tablet stylus as I used to be... and only a year ago I thought I would never get back on track with digital art again. Turns out I just lacked a reason:)</h5>
+          <div class="project-date-line">26.10.2026 | GRAPHIC ART</div>
+
+          <div class="project-header-boxes project-header-boxes--single">
+            <h5>I'm slowly getting used to the graphics tablet stylus as I used to be... and only a year ago I thought I would never get back on track with digital art again. Turns out I just lacked a reason:)</h5>
+          </div>
         </header>
 
+        <h4 class="sidebar-heading-desktop">other posts</h4>
+      </div>
+
+      <main class="blog-main">
         <div class="poster-showcase">
           
           <div class="poster-row">
@@ -341,7 +487,8 @@ body {
             </div>
             <div class="poster-details">
               <h3>angel egg + odemglanie | exhibition opening of "xxi century" <br>& spiral tour </h3>
-                <p>This one's for my exhibition opening accompanied by two great music acts - angel egg and Odemglanie! My first try at making something without shooting myself in the foot and drawing everything by hand.</p> </div>
+              <p>This one's for my exhibition opening accompanied by two great music acts - angel egg and Odemglanie! My first try at making something without shooting myself in the foot and drawing everything by hand.</p>
+            </div>
           </div>
           
           <div class="poster-row">
@@ -361,17 +508,15 @@ body {
             <div class="poster-details">
               <h3>Dyskoteka Nietoperzy... in Warsaw</h3>
               <p>A poster for my close friends' recurring concert series in Crac- this time in Warsaw!</p>
-            
             </div>
           </div>
 
         </div>
-        
       </main>
 
       <aside class="blog-sidebar">
         <div class="sidebar-section">
-          <h4>other posts</h4>
+          <h4 class="sidebar-heading-mobile">other posts</h4>
           <div class="sidebar-list" id="sidebar-list">
 
           </div>
@@ -379,13 +524,11 @@ body {
       </aside>
 
       <div class="back-nav">
-        
         <a href="../works.html" class="back-btn">← Back to Works</a>
       </div>
 
     </div>
   </div>
-
 
   <navigation-menu></navigation-menu>
 
