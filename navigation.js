@@ -380,9 +380,7 @@ class NavigationMenu extends HTMLElement {
           }
 
           footer.bottom-strip a.bottom-directory-link {
-            font-size: 10px;
-            letter-spacing: 1px;
-            padding: 0 12px;
+            display: none !important;
           }
 
           .mobile-guestbook, .mobile-bonus { display: none; }
@@ -503,11 +501,12 @@ class NavigationMenu extends HTMLElement {
       document.body.appendChild(bottomStrip);
 
       const handleScroll = () => {
-        const isMobile = window.innerWidth <= 768;
-        const scrollThreshold = isMobile ? 60 : 250;
-        const isShortPage = document.documentElement.scrollHeight <= window.innerHeight + 80;
+        const scrollPosition = window.scrollY + window.innerHeight;
+        const pageHeight = document.documentElement.scrollHeight;
+        const distanceFromBottom = pageHeight - scrollPosition;
+        const bottomThreshold = 120; 
 
-        if (window.scrollY > scrollThreshold || (isMobile && isShortPage)) {
+        if (distanceFromBottom <= bottomThreshold) {
           bottomStrip.classList.add('is-visible');
         } else {
           bottomStrip.classList.remove('is-visible');
