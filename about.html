@@ -17,7 +17,7 @@
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap');
 
-    * {
+- {
       box-sizing: border-box;
     }
 
@@ -111,6 +111,26 @@
 
     .about-description p {
       margin: 0;
+    }
+
+    .dimmed-note {
+      color: #585858;
+    }
+
+    .statement-gif {
+      display: block;
+      width: 180px;
+      max-width: 100%;
+      margin: 14px 0 18px 0;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      opacity: 0.8;
+      filter: grayscale(0.4) contrast(1.05);
+      transition: opacity 0.3s ease, filter 0.3s ease;
+    }
+
+    .statement-gif:hover {
+      opacity: 1;
+      filter: grayscale(0) contrast(1.05);
     }
 
     .roles-list {
@@ -340,7 +360,9 @@
           <p>
             My work defines me. I wouldn't create it if I knew how to put the words together.<br>
             Wellsprings run dry sometimes, so first I taught myself to draw circles, grew a little and moved them, and now I shoot them.<br><br>
-            My way of working in photography is one snap and that's the end of it. I don't mess around with retouch, photomontage or double exposures. Most of my photos were created on the principle of: I have an epiphany, I go set myself up with the camera at that very moment, and I shoot. Sometimes I happen to repeat a photo, however it is very rarely the right decision, because a polished retake still doesn't contain "that something" anymore, even the one taken 5 seconds after checking the first attempt. Staged photos are not immune to overzealousness. The moment the first photograph is realized, it already becomes something separate, it is no longer mine, so naturally every subsequent retake/correction is, to all intents and purposes, an imitation. I try to avoid that, although I myself sometimes mumble that everything has already been done. Depends on the day.
+            My way of working in photography is one snap and that's the end of it. <span class="dimmed-note">So if you've ever found yourself pondering over these photographs being too dark or incomprehensible, this is my statement on this matter:</span>
+            <img src="images/website/anyway-oh-no.gif" alt="Oh no, anyway" class="statement-gif">
+            I don't mess around with retouch, photomontage or double exposures. Most of my photos were created on the principle of: I have an epiphany, I go set myself up with the camera at that very moment, and I shoot. Sometimes I happen to repeat a photo, however it is very rarely the right decision, because a polished retake still doesn't contain "that something" anymore, even the one taken 5 seconds after checking the first attempt. Staged photos are not immune to overzealousness. The moment the first photograph is realized, it already becomes something separate, it is no longer mine, so naturally every subsequent retake/correction is, to all intents and purposes, an imitation. I try to avoid that, although I myself sometimes mumble that everything has already been done. Depends on the day.
           </p>
           <p>
             Life is barely long enough to get good at one thing, and here lays an example of this.
