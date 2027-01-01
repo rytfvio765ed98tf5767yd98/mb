@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300&display=swap" rel="stylesheet">
 
   <script src="../navigation.js" defer></script>
-  
+  <script src="https://u.widget.st/ar.js"></script>
   <style>
 @import url('https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap');
 
@@ -21,16 +21,67 @@ body {
   letter-spacing: 0.01em;
   color: #a0a0a0;
 }
-    html { scrollbar-gutter: stable; overflow-y: scroll; }
+    html {
+      scrollbar-gutter: stable;
+      overflow-y: scroll !important;
+      padding-right: 0 !important;
+      margin-right: 0 !important;
+    }
     body {
-      margin: 0; padding: 0;
+      margin: 0 !important;
+      padding: 10vh 0 0 0 !important;
       background-color: #0c0c0c;
       color: #ddd;
       display: flex;
       flex-direction: column;
       min-height: 100vh;
       overflow-x: hidden;
-      padding-top: 10vh;
+      transition: background-color 0.45s ease;
+    }
+
+    body.page-dimmed {
+      background-color: #020202;
+    }
+
+    .project-header,
+    .bottom-sidebar-container,
+    .back-nav,
+    navigation-menu,
+    .photo-card {
+      transition: opacity 0.45s ease, background-color 0.3s ease;
+    }
+
+    body.page-dimmed .project-header,
+    body.page-dimmed .bottom-sidebar-container,
+    body.page-dimmed .back-nav,
+    body.page-dimmed navigation-menu,
+    body.page-dimmed .photo-card {
+      opacity: 0.08;
+    }
+
+    #lightbox-watermark {
+      position: fixed;
+      top: 24px;
+      left: 50%;
+      z-index: 2147483647;
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+      transform: translate(-50%, -6px);
+      transition: opacity 0.4s ease, visibility 0.4s ease, transform 0.4s ease;
+    }
+
+    body.page-dimmed #lightbox-watermark {
+      opacity: 1;
+      visibility: visible;
+      transform: translate(-50%, 0);
+    }
+
+    #lightbox-watermark img {
+      width: 64px;
+      height: auto;
+      display: block;
+      filter: brightness(1.15);
     }
 
     #preloader { 
@@ -72,6 +123,11 @@ body {
       border-left: 1px solid rgba(255, 255, 255, 0.2);
       border-right: 1px solid rgba(255, 255, 255, 0.2);
       background-color: #000;
+      transition: border-color 0.45s ease;
+    }
+
+    body.page-dimmed .film-strip-column {
+      border-color: rgba(255, 255, 255, 0.03);
     }
 
     .photo-card {
@@ -81,7 +137,6 @@ body {
       padding: 0 22px;
       cursor: pointer;
       box-sizing: border-box;
-      transition: background-color 0.3s ease;
     }
 
     .photo-card:hover {
@@ -140,55 +195,9 @@ body {
     .film-meta-top { border-bottom: 1px solid #1a1a1a; }
     .film-meta-bottom { border-top: 1px solid #1a1a1a; }
 
-    #lightbox {
-      position: fixed;
-      top: 0; left: 0; width: 100%; height: 100%;
-      background: rgba(0, 0, 0, 0.92);
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      z-index: 10000;
-      opacity: 0;
-      visibility: hidden;
-      transition: opacity 0.4s ease, visibility 0.4s;
-    }
-
-    #lightbox.active {
-      opacity: 1;
-      visibility: visible;
-    }
-
-    #lightbox img {
-      max-width: 90vw;
-      max-height: 85vh;
-      object-fit: contain;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9);
-    }
-
-    #lightbox-close {
-      position: absolute;
-      top: 30px;
-      right: 40px;
-      color: #aaa;
-      font-size: 24px;
-      cursor: pointer;
-      background: none;
-      border: none;
-      font-family: 'JetBrains Mono', monospace;
-      letter-spacing: 2px;
-      transition: 0.3s;
-    }
-
-    #lightbox-close:hover {
-      color: #fff;
-    }
-
-
     .bottom-sidebar-container {
       margin: 80px auto 0;
       max-width: 800px;
-
       padding-top: 50px;
     }
 
@@ -295,6 +304,12 @@ body {
       .film-strip-column {
         display: contents;
       }
+      #lightbox-watermark {
+        top: 16px;
+      }
+      #lightbox-watermark img {
+        width: 48px;
+      }
     }
   </style>
 </head>
@@ -310,6 +325,10 @@ body {
     </div>
   </div>
 
+  <div id="lightbox-watermark">
+    <img src="../images/logo/logo-mb.jpg" alt="MB Logo">
+  </div>
+
   <div class="content-wrapper">
     <header class="project-header">
       <h1>a look back at 2025</h1>
@@ -320,12 +339,13 @@ body {
       </div>
     </header>
 
-    <div class="photo-grid" id="main-gallery">
-      <div class="film-strip-column" id="column-1"></div>
-      <div class="film-strip-column" id="column-2"></div>
-    </div>
+    <ws-widget type="viewer" iid="40854" embed="script">
+      <div class="photo-grid" id="main-gallery">
+        <div class="film-strip-column" id="column-1"></div>
+        <div class="film-strip-column" id="column-2"></div>
+      </div>
+    </ws-widget>
 
-  
     <div class="bottom-sidebar-container">
       <div class="sidebar-section">
         <h4>other posts</h4>
@@ -339,16 +359,9 @@ body {
     </div>
   </div>
 
-  <div id="lightbox">
-    <button id="lightbox-close">x</button>
-    <img id="lightbox-img" src="" alt="Enlarged Photo">
-  </div>
-
- 
   <navigation-menu></navigation-menu>
 
   <script>
-
     window.addEventListener('DOMContentLoaded', async () => {
       const sidebarList = document.getElementById('sidebar-list');
       if (!sidebarList) return;
@@ -405,10 +418,6 @@ body {
     const totalPhotos = 36;
     const basePath = "../images/concerts/2025/";
 
-    const lightbox = document.getElementById('lightbox');
-    const lightboxImg = document.getElementById('lightbox-img');
-    const lightboxClose = document.getElementById('lightbox-close');
-
     for (let i = 1; i <= totalPhotos; i++) {
       const card = document.createElement('div');
       card.className = 'photo-card';
@@ -449,28 +458,71 @@ body {
       } else {
         col2.appendChild(card);
       }
-    
-      card.addEventListener('click', () => {
-        lightboxImg.src = img.src;
-        lightbox.classList.add('active');
-      });
     }
 
-    lightboxClose.addEventListener('click', () => {
-      lightbox.classList.remove('active');
-    });
+    const widgetEl = document.querySelector('ws-widget');
+    let watchTimer = null;
 
-    lightbox.addEventListener('click', (e) => {
-      if (e.target === lightbox) {
-        lightbox.classList.remove('active');
+    function isWidgetPopupOpen() {
+      const checkRoot = (root) => {
+        if (!root) return false;
+        const candidates = root.querySelectorAll('*');
+        for (const el of candidates) {
+          if (el.id === 'preloader' || el.closest('#preloader') || el.closest('navigation-menu') || el.id === 'lightbox-watermark' || el.closest('#lightbox-watermark')) continue;
+          const style = window.getComputedStyle(el);
+          if (style.position === 'fixed' && style.display !== 'none' && style.visibility !== 'hidden' && parseFloat(style.opacity) > 0) {
+            const rect = el.getBoundingClientRect();
+            if (rect.width > 200 && rect.height > 200) return true;
+          }
+        }
+        return false;
+      };
+      return checkRoot(document.body) || (widgetEl && checkRoot(widgetEl.shadowRoot));
+    }
+
+    function stopWatching() {
+      if (watchTimer) {
+        clearInterval(watchTimer);
+        watchTimer = null;
       }
-    });
+    }
+
+    function startDimming() {
+      document.body.classList.add('page-dimmed');
+      stopWatching();
+      setTimeout(() => {
+        watchTimer = setInterval(() => {
+          if (!isWidgetPopupOpen()) {
+            stopDimming();
+          }
+        }, 200);
+      }, 350);
+    }
+
+    function stopDimming() {
+      document.body.classList.remove('page-dimmed');
+      stopWatching();
+    }
+
+    document.addEventListener('pointerdown', (e) => {
+      const path = e.composedPath ? e.composedPath() : [];
+      const clickedCard = path.find(el => el.classList && el.classList.contains('photo-card'));
+      if (clickedCard) {
+        startDimming();
+        return;
+      }
+      if (document.body.classList.contains('page-dimmed')) {
+        setTimeout(() => {
+          if (!isWidgetPopupOpen()) stopDimming();
+        }, 120);
+      }
+    }, true);
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        lightbox.classList.remove('active');
+      if (e.key === 'Escape' && document.body.classList.contains('page-dimmed')) {
+        stopDimming();
       }
-    });
+    }, true);
 
     const trackableImages = document.querySelectorAll('#preloader-logo, .trackable-img');
     const bar = document.getElementById('bar');
